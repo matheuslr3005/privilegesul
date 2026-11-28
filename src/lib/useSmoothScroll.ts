@@ -3,7 +3,6 @@ import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { computeS, measure, store } from './store'
-import { tickAudio } from './audio'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -31,7 +30,6 @@ export const useSmoothScroll = (enabled: boolean) => {
       lenis?.raf(t * 1000)
       store.vel *= 0.92
       store.s = computeS()
-      tickAudio()
     }
     gsap.ticker.add(tick)
     gsap.ticker.lagSmoothing(0)

@@ -1,7 +1,8 @@
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/unbounded'
 import '@fontsource-variable/manrope'
-import '@fontsource/unbounded/800.css' // static cut: clean outlines for stroked text
+import '@fontsource-variable/cormorant'
+import '@fontsource-variable/cormorant/wght-italic.css'
 import './styles.css'
 import App from './App'
 

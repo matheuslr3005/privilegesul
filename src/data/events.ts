@@ -1,16 +1,14 @@
 /**
  * Conteúdo extraído do Instagram oficial (@privilegesul).
- * TODO (cliente): trocar as artes tipográficas por posters/fotos oficiais e
- * preencher links de venda reais em `ticketUrl`.
+ * TODO (cliente): confirmar datas, preencher `ticketUrl` reais e trocar as artes por posters oficiais.
  */
 export type EventItem = {
   id: string
   title: string
   kicker: string
-  blurb: string
+  date: string
   tag: string
-  chips: string[]
-  theme: 'blue' | 'green' | 'red'
+  theme: 'navy' | 'forest' | 'wine'
   ticketUrl: string
 }
 
@@ -19,32 +17,29 @@ export const NEXT_EVENT_ISO = '2026-12-27T21:00:00-03:00'
 export const EVENTS: EventItem[] = [
   {
     id: 'panda',
-    title: 'PANDA',
+    title: 'Panda',
     kicker: 'Vendas abertas',
-    blurb: 'Uma noite pra cantar de peito aberto na Estrada do Mar.',
+    date: 'Domingo, 27 de dezembro · 21h',
     tag: 'Show',
-    chips: ['Domingo', '27 DEZ', '21H'],
-    theme: 'blue',
+    theme: 'navy',
     ticketUrl: '#ingressos',
   },
   {
     id: 'artbat',
-    title: 'ARTBAT',
+    title: 'Artbat',
     kicker: 'Dois caras de Kiev. Um som que tomou o mundo.',
-    blurb: 'O duo ucraniano que transformou o techno melódico em fenômeno global.',
+    date: 'Data em breve',
     tag: 'Eletrônico',
-    chips: ['Em breve'],
-    theme: 'green',
+    theme: 'forest',
     ticketUrl: '#ingressos',
   },
   {
     id: 'blackpriv',
-    title: 'BLACK FRIDAY',
-    kicker: 'Vai ter #BLACKPRIVI',
-    blurb: 'Ingressos com o preço mais baixo do ano. Não compre seu ingresso hoje — compre agora.',
-    tag: 'Campanha',
-    chips: ['Aberta'],
-    theme: 'red',
+    title: 'Black Friday',
+    kicker: '#BLACKPRIVI',
+    date: 'Campanha aberta',
+    tag: 'Ingressos',
+    theme: 'wine',
     ticketUrl: '#ingressos',
   },
 ]

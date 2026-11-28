@@ -1,102 +1,91 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { EVENTS } from '../data/events'
-import { EventCard } from './EventCard'
+import { Emblem } from './Logo'
 
 gsap.registerPlugin(ScrollTrigger)
 
-/**
- * Horizontal scroll driven by a tall wrapper + sticky stage (no pinning,
- * so the WebGL scene can keep reading plain document sections).
- */
+/** Editorial agenda: one row per night, a floating preview follows the cursor. */
 export function Events() {
-  const wrap = useRef<HTMLElement>(null)
-  const track = useRef<HTMLDivElement>(null)
-  const bar = useRef<HTMLSpanElement>(null)
+  const root = useRef<HTMLElement>(null)
+  const preview = useRef<HTMLDivElement>(null)
+  const [hover, setHover] = useState<number | null>(null)
 
   useGSAP(
     () => {
-      const w = wrap.current!
-      const t = track.current!
-      const dist = () => Math.max(0, t.scrollWidth - window.innerWidth + 0)
-      const size = () => {
-        w.style.height = `${window.innerHeight + dist() * 1.15}px`
-      }
-      size()
-
-      const tween = gsap.to(t, {
-        x: () => -dist(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: w,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.5,
-          invalidateOnRefresh: true,
-          onRefreshInit: size,
-          onUpdate: (self) => {
-            if (bar.current) bar.current.style.transform = `scaleX(${self.progress})`
-          },
-        },
-      })
-
-      gsap.from('.events__head > *', {
-        y: 80,
+      gsap.from('.agenda__row', {
         opacity: 0,
-        stagger: 0.12,
-        duration: 1.2,
+        y: 40,
+        stagger: 0.14,
+        duration: 1.4,
         ease: 'expo.out',
-        scrollTrigger: { trigger: w, start: 'top 60%' },
+        scrollTrigger: { trigger: '.agenda__list', start: 'top 82%' },
       })
-      return () => {
-        tween.kill()
+      gsap.from('.agenda__head > *', {
+        opacity: 0,
+        y: 30,
+        stagger: 0.1,
+        duration: 1.4,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: root.current, start: 'top 65%' },
+      })
+
+      if (window.matchMedia('(hover: none)').matches) return
+      const el = preview.current!
+      const xTo = gsap.quickTo(el, 'x', { duration: 0.7, ease: 'power3' })
+      const yTo = gsap.quickTo(el, 'y', { duration: 0.7, ease: 'power3' })
+      const move = (e: PointerEvent) => {
+        xTo(e.clientX + 36)
+        yTo(e.clientY - 150)
       }
+      window.addEventListener('pointermove', move)
+      return () => window.removeEventListener('pointermove', move)
     },
-    { scope: wrap },
+    { scope: root },
   )
 
   return (
-    <section id="eventos" className="events" data-scene ref={wrap}>
-      <div className="events__stick">
-        <div className="events__track" ref={track}>
-          <div className="events__head">
-            <p className="eyebrow">( Agenda )</p>
-            <h2 className="h2">
-              PRÓXIMAS
-              <br />
-              <span className="outline">NOITES</span>
-            </h2>
-            <p className="events__sub">Arraste o scroll. Cada noite, uma energia diferente.</p>
-          </div>
-          {EVENTS.map((ev, i) => (
-            <EventCard ev={ev} index={i} key={ev.id} />
-          ))}
-          <a
-            className="poster poster--more"
-            href="https://www.instagram.com/privilegesul/"
-            target="_blank"
-            rel="noreferrer"
-            data-cursor="card"
-            data-cursor-label="Abrir"
-          >
-            <div className="poster__inner">
-              <p className="eyebrow">( e tem mais )</p>
-              <h3>
-                VEJA A <br />
-                AGENDA <br />
-                COMPLETA
-              </h3>
-              <span className="poster__cta">
-                @privilegesul <i>↗</i>
+    <section id="agenda" className="agenda" data-scene ref={root}>
+      <div className="agenda__head">
+        <p className="eyebrow">Agenda</p>
+        <h2 className="h2">
+          Próximas <em>noites</em>
+        </h2>
+      </div>
+
+      <ul className="agenda__list">
+        {EVENTS.map((ev, i) => (
+          <li key={ev.id} className="agenda__row" onPointerEnter={() => setHover(i)} onPointerLeave={() => setHover(null)}>
+            <a href={ev.ticketUrl} data-cursor="hover">
+              <span className="agenda__n">{String(i + 1).padStart(2, '0')}</span>
+              <span className="agenda__title">{ev.title}</span>
+              <span className="agenda__meta">
+                <span>{ev.date}</span>
+                <small>{ev.kicker}</small>
               </span>
-            </div>
-          </a>
-        </div>
-        <div className="events__prog" aria-hidden>
-          <span ref={bar} />
-        </div>
+              <span className="agenda__go" aria-hidden>
+                →
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <a className="agenda__all" href="https://www.instagram.com/privilegesul/" target="_blank" rel="noreferrer" data-cursor="hover">
+        Agenda completa no Instagram <i>↗</i>
+      </a>
+
+      {/* hover preview (placeholder art: swap for official posters) */}
+      <div ref={preview} className={`agenda__preview ${hover !== null ? 'is-on' : ''}`} aria-hidden>
+        {EVENTS.map((ev, i) => (
+          <div key={ev.id} className={`prev prev--${ev.theme} ${hover === i ? 'is-active' : ''}`}>
+            <Emblem className="prev__emblem" />
+            <span className="prev__title">{ev.title}</span>
+            <span className="prev__tag">{ev.tag}</span>
+          </div>
+        ))}
       </div>
     </section>
   )

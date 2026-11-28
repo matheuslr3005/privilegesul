@@ -13,20 +13,20 @@ export function Footer() {
 
   useGSAP(
     () => {
-      gsap.from('.foot__word span', {
-        yPercent: 100,
-        stagger: 0.05,
-        duration: 1.4,
-        ease: 'expo.out',
-        scrollTrigger: { trigger: '.foot__word', start: 'top 92%' },
-      })
-      gsap.from('.foot__grid > *', {
-        y: 50,
+      gsap.from('.foot .fade', {
+        y: 30,
         opacity: 0,
         stagger: 0.12,
-        duration: 1,
+        duration: 1.4,
         ease: 'expo.out',
         scrollTrigger: { trigger: '.foot__grid', start: 'top 85%' },
+      })
+      gsap.from('.foot__word', {
+        opacity: 0,
+        y: 40,
+        duration: 2,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: '.foot__word', start: 'top 95%' },
       })
     },
     { scope: root },
@@ -34,19 +34,19 @@ export function Footer() {
 
   return (
     <footer id="local" className="foot" data-scene ref={root}>
-      <p className="eyebrow">( Como chegar )</p>
+      <p className="eyebrow fade">Localização</p>
       <div className="foot__grid">
-        <div>
+        <div className="fade">
           <h2 className="foot__addr">
             Estrada do Mar,
             <br />
-            Xangri-lá — RS
+            <em>Xangri-lá</em> — RS
           </h2>
-          <Magnetic className="btn btn--solid" href={MAPS} target="_blank" rel="noreferrer" strength={0.3}>
-            Abrir no mapa ↗
+          <Magnetic className="btn btn--line" href={MAPS} target="_blank" rel="noreferrer" strength={0.2}>
+            Abrir no mapa <i>↗</i>
           </Magnetic>
         </div>
-        <div className="foot__social">
+        <div className="foot__social fade">
           <a href="https://www.instagram.com/privilegesul/" target="_blank" rel="noreferrer" data-cursor="hover">
             @privilegesul <i>↗</i>
           </a>
@@ -57,16 +57,12 @@ export function Footer() {
       </div>
 
       <div className="foot__word" aria-label="Privilège">
-        {'PRIVILÈGE'.split('').map((c, i) => (
-          <span key={i} data-cursor="hover">
-            {c}
-          </span>
-        ))}
+        PRIVILÈGE
       </div>
 
       <div className="foot__legal">
         <span>© {new Date().getFullYear()} Privilège Xangri-lá</span>
-        <span>Classificação 18 anos · Beba com moderação · Venda proibida para menores</span>
+        <span>Classificação 18 anos · Beba com moderação</span>
       </div>
     </footer>
   )

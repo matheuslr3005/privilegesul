@@ -14,27 +14,21 @@ export function Tickets() {
 
   useGSAP(
     () => {
-      const split = SplitText.create('.tix__title .ln', { type: 'chars', mask: 'chars' })
-      gsap.from(split.chars, {
+      const split = SplitText.create('.tix__title .ln', { type: 'lines', mask: 'lines' })
+      gsap.from(split.lines, {
         yPercent: 110,
-        stagger: 0.025,
-        duration: 1.2,
+        stagger: 0.14,
+        duration: 1.6,
         ease: 'expo.out',
         scrollTrigger: { trigger: root.current, start: 'top 55%' },
       })
-      gsap.from('.tix__row > *', {
-        y: 60,
+      gsap.from('.tix .fade', {
+        y: 30,
         opacity: 0,
-        stagger: 0.15,
-        duration: 1.1,
+        stagger: 0.12,
+        duration: 1.4,
         ease: 'expo.out',
         scrollTrigger: { trigger: '.tix__row', start: 'top 88%' },
-      })
-      gsap.to('.tix__ring', {
-        rotate: 360,
-        duration: 18,
-        ease: 'none',
-        repeat: -1,
       })
       return () => split.revert()
     },
@@ -43,34 +37,24 @@ export function Tickets() {
 
   return (
     <section id="ingressos" className="tix" data-scene ref={root}>
-      <p className="eyebrow">( Ingressos )</p>
+      <p className="eyebrow">Ingressos</p>
       <h2 className="tix__title">
-        <span className="ln">GARANTA</span>
-        <span className="ln ln--outline">O SEU</span>
+        <span className="ln">Reserve a</span>
+        <span className="ln">
+          <em>sua</em> noite.
+        </span>
       </h2>
 
       <div className="tix__row">
-        <div className="tix__info">
-          <p className="tix__k">Próxima noite</p>
-          <p className="tix__name">PANDA</p>
-          <p className="tix__when">Domingo · 27 de dezembro · 21h</p>
+        <div className="tix__info fade">
+          <p className="eyebrow">Próxima noite</p>
+          <p className="tix__name">Panda</p>
+          <p className="tix__when">Domingo, 27 de dezembro · 21h</p>
           <Countdown iso={NEXT_EVENT_ISO} big />
         </div>
 
-        <Magnetic className="tix__btn" href="#ingressos" strength={0.4} data-cursor-label="Comprar">
-          <svg className="tix__ring" viewBox="0 0 200 200" aria-hidden>
-            <defs>
-              <path id="circ" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" />
-            </defs>
-            <text>
-              <textPath href="#circ">VENDAS ABERTAS · PRIVILÈGE · XANGRI-LÁ · </textPath>
-            </text>
-          </svg>
-          <span className="tix__btn-in">
-            Comprar
-            <br />
-            ingresso
-          </span>
+        <Magnetic className="btn btn--solid tix__btn fade" href="#ingressos" strength={0.25}>
+          Garantir ingresso <i>→</i>
         </Magnetic>
       </div>
     </section>

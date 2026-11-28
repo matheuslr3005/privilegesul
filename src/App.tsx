@@ -10,7 +10,6 @@ import { Experience } from './components/Experience'
 import { Tickets } from './components/Tickets'
 import { Footer } from './components/Footer'
 import { useSmoothScroll } from './lib/useSmoothScroll'
-import { startAudio } from './lib/audio'
 
 export default function App() {
   const [started, setStarted] = useState(false)
@@ -20,12 +19,7 @@ export default function App() {
     <>
       <Stage />
       <Cursor />
-      <Preloader
-        onEnter={(withSound) => {
-          if (withSound) startAudio() // must run inside the click gesture
-          window.setTimeout(() => setStarted(true), 450)
-        }}
-      />
+      <Preloader onDone={() => setStarted(true)} />
       <Nav />
       <main>
         <Hero started={started} />

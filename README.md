@@ -9,11 +9,9 @@ npm run build    # produção -> dist/
 ```
 
 ## O que tem
-- **Preloader** com emblema desenhado em SVG + "Entrar com som / sem som" (gesto necessário para o áudio).
-- **Cena 3D fixa** (R3F): emblema oval+P em 3D, feixes de laser volumétricos, poeira de luz, **bola de espelhos** com ~1.2k espelhos instanciados, bloom + aberração cromática + grain. O fundo/paleta muda por seção (azul → vermelho → violeta).
-- **Scroll**: Lenis + GSAP ScrollTrigger; a cena 3D lê o scroll via `src/lib/store.ts` (sem re-render do React).
-- **Agenda** em scroll horizontal com cards 3D (tilt + glare), **bola de espelhos arrastável**, contagem regressiva, botão magnético, cursor custom, marquee reativo à velocidade do scroll.
-- **Som procedural** (Web Audio, sem assets): o beat faz a cena pulsar (bloom, feixes, glow).
+- Direção premium (ver `CLAUDE.md`): tipografia serifada, paleta marinho/marfim, motion lento.
+- Cena 3D discreta (R3F): emblema oval+P polido que acompanha o scroll, fundo em seda azul, bloom/grain sutis.
+- Agenda editorial com preview flutuante, seção "A casa" em passos, ingressos com contagem regressiva, rodapé com wordmark.
 
 ## Para trocar pelo conteúdo oficial (TODO cliente)
 - `src/data/events.ts` — eventos, datas, `ticketUrl` reais e `NEXT_EVENT_ISO`.
