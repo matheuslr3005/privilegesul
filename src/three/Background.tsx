@@ -1,8 +1,8 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Color, ShaderMaterial, Vector2 } from 'three'
+import { Color, DataTexture, SRGBColorSpace, ShaderMaterial, TextureLoader, Vector2, VideoTexture } from 'three'
 import { store } from '../lib/store'
-import { colorAt, keys } from '../lib/math'
+import { colorAt, keys, smooth } from '../lib/math'
 import { ACC, BOT, TOP } from './palette'
 
 const vert = /* glsl */ `
@@ -12,11 +12,13 @@ const vert = /* glsl */ `
     gl_Position = vec4(position.xy, 0.9999, 1.0);
   }
 `
-// Deep navy gradient + very slow silk-like drift + a soft halo behind the emblem.
+// Navy gradient + slow silk + halo, with two optional photographic layers:
+// the hero party video (drone over the crowd) and the Xangri-lá sunset photo (section "A casa").
 const frag = /* glsl */ `
   uniform vec3 uTop, uBot, uAcc;
-  uniform float uTime, uAspect;
+  uniform float uTime, uAspect, uVideoMix, uImgMix, uVideoAspect, uImgAspect;
   uniform vec2 uGlow;
+  uniform sampler2D uVideo, uImg;
   varying vec2 vUv;
 
   float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -25,19 +27,49 @@ const frag = /* glsl */ `
     f = f*f*(3.-2.*f);
     return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y);
   }
+  vec2 cover(vec2 uv, float texAspect) {
+    vec2 s = vec2(1.0);
+    if (uAspect > texAspect) s.y = texAspect / uAspect; else s.x = uAspect / texAspect;
+    return (uv - 0.5) * s + 0.5;
+  }
+  // brand grade: keep photo detail, push shadows to navy, warm highlights toward pink
+  vec3 grade(vec3 c) {
+    float l = dot(c, vec3(0.299, 0.587, 0.114));
+    vec3 shadow = vec3(0.02, 0.03, 0.12);
+    vec3 col = mix(shadow, c, 0.82);
+    col += uAcc * 0.05 * (1.0 - l);
+    return col;
+  }
 
   void main() {
     vec3 col = mix(uBot, uTop, smoothstep(0.0, 1.0, vUv.y));
     vec2 q = vec2(vUv.x * uAspect, vUv.y);
-    // silk: two slow, stretched noise layers
     float a = noise(q * vec2(1.2, 2.6) + vec2(uTime * .012, uTime * .02));
     float b = noise(q * vec2(2.4, 1.4) - vec2(uTime * .015, 0.));
     col += uAcc * (a * b) * .12;
     vec2 g = (vUv - uGlow) * vec2(uAspect, 1.0);
     col += uAcc * exp(-dot(g, g) * 2.4) * .26;
+
+    if (uVideoMix > 0.001) {
+      vec3 v = grade(texture2D(uVideo, cover(vUv, uVideoAspect)).rgb);
+      // keep the left (headline) and the bottom calmer so type stays readable
+      float shade = mix(0.5, 1.0, smoothstep(0.0, 0.85, vUv.x)) * mix(0.55, 1.0, smoothstep(0.0, 0.55, vUv.y));
+      col = mix(col, v * shade * 0.82, uVideoMix);
+    }
+    if (uImgMix > 0.001) {
+      vec3 im = grade(texture2D(uImg, cover(vUv, uImgAspect)).rgb);
+      float shade = mix(0.42, 0.95, smoothstep(0.05, 0.75, vUv.x));
+      col = mix(col, im * shade, uImgMix);
+    }
     gl_FragColor = vec4(col, 1.0);
   }
 `
+
+const blank = () => {
+  const t = new DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1)
+  t.needsUpdate = true
+  return t
+}
 
 export function Background() {
   const mat = useMemo(
@@ -54,10 +86,68 @@ export function Background() {
           uTime: { value: 0 },
           uAspect: { value: 1 },
           uGlow: { value: new Vector2(0.7, 0.5) },
+          uVideo: { value: blank() },
+          uVideoAspect: { value: 16 / 9 },
+          uVideoMix: { value: 0 },
+          uImg: { value: blank() },
+          uImgAspect: { value: 16 / 9 },
+          uImgMix: { value: 0 },
         },
       }),
     [],
   )
+  const flags = useMemo(() => ({ video: null as HTMLVideoElement | null, videoReady: false, imgReady: false }), [])
+
+  // hero video (muted, looping, inline) + section photo
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let vt: VideoTexture | null = null
+    let v: HTMLVideoElement | null = null
+    if (!reduced) {
+      v = document.createElement('video')
+      v.muted = true
+      v.loop = true
+      v.playsInline = true
+      v.autoplay = true
+      v.preload = 'auto'
+      v.setAttribute('muted', '')
+      v.setAttribute('playsinline', '')
+      ;(
+        [
+          ['/media/hero.mp4', 'video/mp4'],
+          ['/media/hero.webm', 'video/webm'],
+        ] as const
+      ).forEach(([src, type]) => {
+        const s = document.createElement('source')
+        s.src = src
+        s.type = type
+        v!.appendChild(s)
+      })
+      v.addEventListener('loadeddata', () => {
+        vt = new VideoTexture(v!)
+        vt.colorSpace = SRGBColorSpace
+        vt.generateMipmaps = false
+        mat.uniforms.uVideo.value = vt
+        mat.uniforms.uVideoAspect.value = v!.videoWidth / v!.videoHeight
+        flags.videoReady = true
+      })
+      v.play().catch(() => {})
+      flags.video = v
+    }
+    const img = new TextureLoader().load('/media/xangri-la.jpg', (t) => {
+      t.colorSpace = SRGBColorSpace
+      mat.uniforms.uImg.value = t
+      mat.uniforms.uImgAspect.value = t.image.width / t.image.height
+      flags.imgReady = true
+    })
+    return () => {
+      v?.pause()
+      v?.removeAttribute('src')
+      v?.load()
+      vt?.dispose()
+      img.dispose()
+    }
+  }, [mat, flags])
 
   useFrame((state) => {
     const u = mat.uniforms
@@ -67,7 +157,16 @@ export function Background() {
     colorAt(s, ACC, u.uAcc.value)
     u.uTime.value = state.clock.elapsedTime
     u.uAspect.value = state.size.width / state.size.height
-    // halo follows the emblem
+
+    // video only lives in the hero; pause it elsewhere to save battery
+    const vm = flags.videoReady ? keys(s, [[0, 0.95], [0.7, 0.8], [1.3, 0]]) * smooth(Math.min(1, store.intro)) : 0
+    u.uVideoMix.value = vm
+    if (flags.video) {
+      if (s > 1.5 && !flags.video.paused) flags.video.pause()
+      else if (s <= 1.5 && flags.video.paused && flags.videoReady) flags.video.play().catch(() => {})
+    }
+    u.uImgMix.value = flags.imgReady ? keys(s, [[2.4, 0], [2.85, 0.9], [3.9, 0.9], [4.35, 0]]) : 0
+
     const gx = store.mobile ? 0.5 : keys(s, [[0, 0.74], [1, 0.84], [2, 0.5], [2.8, 0.76], [3.9, 0.76], [4.6, 0.5]])
     const gy = store.mobile ? 0.72 : keys(s, [[0, 0.5], [1, 0.62], [2, 0.4], [2.8, 0.52], [4.6, 0.3]])
     u.uGlow.value.set(gx + store.smx * 0.015, gy - store.smy * 0.015)

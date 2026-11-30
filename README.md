@@ -19,3 +19,7 @@ npm run build    # produção -> dist/
 - Fotos/vídeo do espaço e das noites: hero e agenda ganham muito com mídia real (a principal lição dos sites de referência).
 - `src/components/Newsletter.tsx` — o envio é simulado; ligar a um serviço de e-mail/CRM.
 - Textos de "A casa" são provisórios.
+
+## Mídia (placeholders com licença livre — trocar pela oficial)
+- `public/media/hero.mp4|webm`: vídeo de drone sobre multidão em festa — [Mixkit](https://mixkit.co/free-stock-video/) (licença Mixkit, uso comercial sem atribuição). Trocar por filmagem do Privilège.
+- `public/media/xangri-la.jpg`: pôr do sol na praia de Xangri-lá — foto de Misael Betlinski, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Praia_de_xangri_la_-_17.jpg), CC BY-SA 4.0 (crédito exibido no site; manter ao reutilizar). **Não é foto da casa.**

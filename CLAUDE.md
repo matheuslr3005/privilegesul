@@ -15,6 +15,11 @@ Casa noturna de Xangri-lá (RS): **jovem, premium e cheia de energia**. Meta: um
   cards de evento coloridos com bloco de data grande, indicador de seção lateral, lista/newsletter, rodapé em colunas.
 - Aproveitar estrutura e ritmo; **não copiar** identidade (vermelho, fontes, textos).
 
+## Mídia
+- Hero com vídeo de fundo (drone sobre multidão) e seção "A casa" com foto de Xangri-lá, ambos desenhados dentro do canvas 3D (`Background.tsx`).
+- Agenda navegada por setas (sem scroll horizontal preso à rolagem). Título do hero é moderado para não cobrir o vídeo.
+- Substituir por fotos/vídeos oficiais assim que o cliente enviar.
+
 ## Movimento e 3D (o que já funciona e deve continuar)
 - Abertura rosa com iris que colapsa no logo; hero com texto gigante em máscara; agenda em scroll horizontal com cards
   que inclinam e acompanham a velocidade do scroll; magnetic buttons; cursor customizado.

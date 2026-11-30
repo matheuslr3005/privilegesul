@@ -42,7 +42,7 @@ body {
   font-size: 16px;
   line-height: 1.55;
   background: var(--bg);
-  overflow-x: hidden;
+  overflow-x: clip; /* not hidden: hidden would turn body into a scroll container and break position: sticky */
   -webkit-font-smoothing: antialiased;
 }
 a {
@@ -521,8 +521,8 @@ footer {
   font-family: var(--cond);
   font-weight: 900;
   text-transform: uppercase;
-  font-size: clamp(4.6rem, 13.4vw, 15rem);
-  line-height: 0.82;
+  font-size: clamp(3.6rem, 8.4vw, 9.6rem);
+  line-height: 0.84;
   letter-spacing: -0.01em;
 }
 .hero__title .ln {
@@ -649,76 +649,87 @@ footer {
   color: var(--pink-t);
 }
 
-/* ---------- agenda (horizontal) ---------- */
-.agenda__stick {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: hidden;
+/* ---------- agenda (arrows carousel) ---------- */
+.agenda {
+  min-height: 100svh;
+  padding: 16vh 0 10vh;
   display: flex;
-  align-items: center;
-}
-.agenda__track {
-  display: flex;
-  align-items: center;
-  gap: clamp(14px, 2vw, 28px);
-  padding: 70px var(--pad) 40px;
-  width: max-content;
-  will-change: transform;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(26px, 5vh, 50px);
 }
 .agenda__head {
-  flex: none;
-  width: clamp(300px, 40vw, 680px);
-  display: grid;
-  gap: 24px;
-  padding-right: 3vw;
+  padding: 0 var(--pad);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  flex-wrap: wrap;
 }
-.agenda__head .display {
-  font-size: clamp(4.4rem, 10vw, 10.5rem);
+.agenda__title {
+  display: grid;
+  gap: 18px;
+}
+.agenda__title .display {
+  font-size: clamp(3.4rem, 8.4vw, 9rem);
+  line-height: 0.86;
 }
 .agenda__sub {
   color: var(--muted);
-  max-width: 34ch;
 }
-.agenda__credit {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.agenda__prog {
-  position: absolute;
-  left: var(--pad);
-  right: var(--pad);
-  bottom: 30px;
+.agenda__nav {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 12px;
 }
 .agenda__count {
   font-family: var(--cond);
   font-weight: 800;
-  font-size: 1.2rem;
+  font-size: 1.5rem;
   letter-spacing: 0.06em;
   color: var(--muted);
+  margin-right: 10px;
 }
 .agenda__count b {
   color: #fff;
   font-weight: 900;
 }
-.agenda__bar {
-  flex: 1;
-  height: 2px;
-  background: var(--line);
-  overflow: hidden;
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
 }
-.agenda__bar span {
-  display: block;
-  height: 100%;
-  background: var(--pink);
-  transform: scaleX(0);
-  transform-origin: left;
+.arrow svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.arrow:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+.agenda__scroll {
+  display: flex;
+  gap: clamp(14px, 1.6vw, 24px);
+  overflow-x: auto;
+  padding: 10px var(--pad) 36px;
+  scroll-snap-type: x proximity;
+  scroll-padding-left: var(--pad);
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.agenda__scroll::-webkit-scrollbar {
+  display: none;
+}
+.agenda__scroll:active {
+  cursor: grabbing;
 }
 
 .ev {
@@ -729,8 +740,9 @@ footer {
   flex: none;
   position: relative;
   display: block;
-  width: clamp(260px, 25vw, 400px);
-  height: clamp(430px, 68vh, 660px);
+  width: clamp(260px, 24vw, 380px);
+  height: clamp(400px, 58vh, 580px);
+  scroll-snap-align: start;
   perspective: 1100px;
   color: var(--on, #fff);
 }
@@ -947,6 +959,19 @@ footer {
 .xp__dots i.is-active {
   background: var(--pink);
   width: 60px;
+}
+
+.xp__credit {
+  position: absolute;
+  right: var(--pad);
+  bottom: 26px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: right;
+}
+.xp__credit a {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 /* ---------- tickets ---------- */
@@ -1171,7 +1196,7 @@ footer {
     padding-top: 96px;
   }
   .hero__title {
-    font-size: 15.4vw;
+    font-size: 13vw;
   }
   .hero__foot {
     flex-direction: column;
@@ -1182,13 +1207,20 @@ footer {
   }
   .ev {
     width: 74vw;
-    height: min(64vh, 520px);
+    height: min(60vh, 500px);
   }
   .ev__day b {
     font-size: 9rem;
   }
-  .agenda__head {
-    width: 80vw;
+  .agenda {
+    padding-top: 13vh;
+  }
+  .agenda__nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .agenda__count {
+    margin-right: auto;
   }
   .xp__stick {
     align-items: flex-start;

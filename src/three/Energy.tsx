@@ -67,10 +67,10 @@ export function Energy({ count }: { count: number }) {
         uniforms: {
           uTime: { value: 0 },
           uPixel: { value: 1 },
-          uSize: { value: 22 },
+          uSize: { value: 15 },
           uSpeed: { value: 0.07 },
           uSwirl: { value: 0 },
-          uOpacity: { value: 1 },
+          uOpacity: { value: 0.75 },
         },
       }),
     [],

@@ -67,6 +67,12 @@ export function Experience() {
             ))}
           </div>
         </div>
+        <p className="xp__credit">
+          Pôr do sol em Xangri-lá · Foto:{' '}
+          <a href="https://commons.wikimedia.org/wiki/File:Praia_de_xangri_la_-_17.jpg" target="_blank" rel="noreferrer">
+            Misael Betlinski / Wikimedia Commons, CC BY-SA 4.0
+          </a>
+        </p>
       </div>
     </section>
   )

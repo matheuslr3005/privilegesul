@@ -1,10 +1,9 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { EVENTS, SEASON, VENUE, type EventItem } from '../data/events'
 import { Emblem } from './Logo'
-import { store } from '../lib/store'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -67,114 +66,150 @@ function Card({ ev, i }: { ev: EventItem; i: number }) {
 }
 
 /**
- * Real agenda of the "Semana de Réveillon 2027" as colour-coded poster cards,
- * horizontal scroll driven by a tall wrapper + sticky stage. Cards lean with scroll velocity.
+ * Real agenda of the "Semana de Réveillon 2027" as colour-coded poster cards.
+ * Navigated with arrows (and keys / drag / swipe): the page scrolls normally, so the whole week stays reachable.
  * TODO (cliente): swap typographic cards for official posters / photos.
  */
 export function Events() {
-  const wrap = useRef<HTMLElement>(null)
-  const track = useRef<HTMLDivElement>(null)
-  const bar = useRef<HTMLSpanElement>(null)
-  const count = useRef<HTMLSpanElement>(null)
+  const root = useRef<HTMLElement>(null)
+  const scroller = useRef<HTMLDivElement>(null)
+  const [idx, setIdx] = useState(0)
+  const [edge, setEdge] = useState({ start: true, end: false })
+  const drag = useRef({ down: false, x: 0, left: 0, moved: false })
+
+  const step = () => {
+    const el = scroller.current!
+    const card = el.querySelector<HTMLElement>('.ev')!
+    const gap = parseFloat(getComputedStyle(el).columnGap || '16')
+    return card.offsetWidth + gap
+  }
+  const go = (dir: 1 | -1) => scroller.current?.scrollBy({ left: dir * step(), behavior: 'smooth' })
+
+  const onScroll = () => {
+    const el = scroller.current!
+    setIdx(Math.min(EVENTS.length - 1, Math.round(el.scrollLeft / step())))
+    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 8 })
+  }
 
   useGSAP(
     () => {
-      const w = wrap.current!
-      const t = track.current!
-      const dist = () => Math.max(0, t.scrollWidth - window.innerWidth)
-      const size = () => {
-        w.style.height = `${window.innerHeight + dist() * 1.1}px`
-      }
-      size()
-
-      const tween = gsap.to(t, {
-        x: () => -dist(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: w,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.6,
-          invalidateOnRefresh: true,
-          onRefreshInit: size,
-          onUpdate: (self) => {
-            if (bar.current) bar.current.style.transform = `scaleX(${self.progress})`
-            if (count.current) count.current.textContent = String(Math.min(EVENTS.length, Math.floor(self.progress * EVENTS.length) + 1)).padStart(2, '0')
-          },
-        },
-      })
-
-      // cards lean with scroll velocity: kinetic feel
-      const skew = gsap.quickSetter('.ev__in', 'skewX', 'deg') as (v: number) => void
-      const tick = () => skew(gsap.utils.clamp(-6, 6, store.vel * -0.004))
-      gsap.ticker.add(tick)
-
       gsap.from('.agenda__head > *', {
-        y: 90,
         opacity: 0,
+        y: 60,
         stagger: 0.1,
         duration: 1.4,
         ease: 'expo.out',
-        scrollTrigger: { trigger: w, start: 'top 60%' },
+        scrollTrigger: { trigger: root.current, start: 'top 65%' },
       })
+      gsap.from('.ev', {
+        opacity: 0,
+        x: 120,
+        stagger: 0.09,
+        duration: 1.4,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: '.agenda__scroll', start: 'top 85%' },
+      })
+
+      // arrow keys while the section is on screen
+      let visible = false
+      const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.35 })
+      io.observe(root.current!)
+      const key = (e: KeyboardEvent) => {
+        if (!visible) return
+        if (e.key === 'ArrowRight') go(1)
+        if (e.key === 'ArrowLeft') go(-1)
+      }
+      window.addEventListener('keydown', key)
+      onScroll()
       return () => {
-        tween.kill()
-        gsap.ticker.remove(tick)
+        io.disconnect()
+        window.removeEventListener('keydown', key)
       }
     },
-    { scope: wrap },
+    { scope: root },
   )
 
+  // mouse drag-to-scroll (touch uses native scrolling)
+  const down = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return
+    drag.current = { down: true, x: e.clientX, left: scroller.current!.scrollLeft, moved: false }
+  }
+  const move = (e: React.PointerEvent) => {
+    const d = drag.current
+    if (!d.down) return
+    const dx = e.clientX - d.x
+    if (Math.abs(dx) > 5) d.moved = true
+    scroller.current!.scrollLeft = d.left - dx
+  }
+  const up = () => {
+    drag.current.down = false
+  }
+  const swallowClick = (e: React.MouseEvent) => {
+    if (drag.current.moved) {
+      e.preventDefault()
+      drag.current.moved = false
+    }
+  }
+
   return (
-    <section id="agenda" className="agenda" data-scene ref={wrap}>
-      <div className="agenda__stick">
-        <div className="agenda__track" ref={track}>
-          <div className="agenda__head">
-            <p className="tag">
-              <i /> Agenda oficial
-            </p>
-            <h2 className="display">
-              Semana de
-              <br />
-              <span className="pink">Réveillon</span>
-              <br />
-              2027
-            </h2>
-            <p className="agenda__sub">
-              {SEASON}: 7 noites, de 26 de dezembro a 2 de janeiro. Role para atravessar a semana.
-            </p>
-            <p className="agenda__credit">Com Heineken</p>
-          </div>
-
-          {EVENTS.map((ev, i) => (
-            <Card key={ev.id} ev={ev} i={i} />
-          ))}
-
-          <a className="ev ev--all" href="https://www.instagram.com/privilegesul/" target="_blank" rel="noreferrer" data-cursor="card" data-cursor-label="Abrir">
-            <div className="ev__in">
-              <p className="tag">
-                <i /> E tem mais
-              </p>
-              <h3 className="display">
-                Agenda
-                <br />
-                completa
-              </h3>
-              <span className="ev__cta">
-                @privilegesul <i>↗</i>
-              </span>
-            </div>
-          </a>
+    <section id="agenda" className="agenda" data-scene ref={root}>
+      <div className="agenda__head">
+        <div className="agenda__title">
+          <p className="tag">
+            <i /> Agenda oficial · Com Heineken
+          </p>
+          <h2 className="display">
+            Semana de <span className="pink">Réveillon</span> 2027
+          </h2>
+          <p className="agenda__sub">{SEASON}: 7 noites, de 26 de dezembro a 2 de janeiro.</p>
         </div>
 
-        <div className="agenda__prog" aria-hidden>
+        <div className="agenda__nav">
           <span className="agenda__count">
-            <b ref={count}>01</b> / {String(EVENTS.length).padStart(2, '0')}
+            <b>{String(idx + 1).padStart(2, '0')}</b> / {String(EVENTS.length).padStart(2, '0')}
           </span>
-          <span className="agenda__bar">
-            <span ref={bar} />
-          </span>
+          <button className="round arrow" onClick={() => go(-1)} disabled={edge.start} aria-label="Evento anterior" data-cursor="hover">
+            <svg viewBox="0 0 24 24" aria-hidden>
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <button className="round arrow" onClick={() => go(1)} disabled={edge.end} aria-label="Próximo evento" data-cursor="hover">
+            <svg viewBox="0 0 24 24" aria-hidden>
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
         </div>
+      </div>
+
+      <div
+        className="agenda__scroll"
+        ref={scroller}
+        onScroll={onScroll}
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={up}
+        onPointerLeave={up}
+        onClickCapture={swallowClick}
+       
+      >
+        {EVENTS.map((ev, i) => (
+          <Card key={ev.id} ev={ev} i={i} />
+        ))}
+        <a className="ev ev--all" href="https://www.instagram.com/privilegesul/" target="_blank" rel="noreferrer" data-cursor="card" data-cursor-label="Abrir">
+          <div className="ev__in">
+            <p className="tag">
+              <i /> E tem mais
+            </p>
+            <h3 className="display">
+              Agenda
+              <br />
+              completa
+            </h3>
+            <span className="ev__cta">
+              @privilegesul <i>↗</i>
+            </span>
+          </div>
+        </a>
       </div>
     </section>
   )
