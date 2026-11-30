@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Environment, Lightformer, PerformanceMonitor } from '@react-three/drei'
 import { Bloom, EffectComposer, Noise, Vignette } from '@react-three/postprocessing'
@@ -7,6 +7,7 @@ import { useState } from 'react'
 import { store } from '../lib/store'
 import { Background } from './Background'
 import { Emblem } from './Emblem'
+import { Energy } from './Energy'
 
 /** Soft, static studio light: cool key from the top-left, warm-white fill on the right. */
 function Studio() {
@@ -33,6 +34,21 @@ function Rig() {
   return null
 }
 
+function Post() {
+  const bloom = useRef<any>(null)
+  useFrame(() => {
+    // light bursts during the opening
+    if (bloom.current) bloom.current.intensity = 0.7 + store.flash * 3.2
+  })
+  return (
+    <EffectComposer multisampling={0} enableNormalPass={false}>
+      <Bloom ref={bloom} intensity={0.7} luminanceThreshold={0.55} luminanceSmoothing={0.3} mipmapBlur radius={0.6} />
+      <Noise opacity={0.045} blendFunction={BlendFunction.SOFT_LIGHT} />
+      <Vignette eskil={false} offset={0.3} darkness={0.75} />
+    </EffectComposer>
+  )
+}
+
 export function Stage() {
   const [dpr, setDpr] = useState(1.6)
   useEffect(() => {
@@ -50,12 +66,9 @@ export function Stage() {
         <Background />
         <Studio />
         <Rig />
+        <Energy intro count={store.mobile ? 1800 : 3600} />
         <Emblem />
-        <EffectComposer multisampling={0} enableNormalPass={false}>
-          <Bloom intensity={0.7} luminanceThreshold={0.55} luminanceSmoothing={0.3} mipmapBlur radius={0.6} />
-          <Noise opacity={0.045} blendFunction={BlendFunction.SOFT_LIGHT} />
-          <Vignette eskil={false} offset={0.3} darkness={0.75} />
-        </EffectComposer>
+        <Post />
       </Canvas>
     </div>
   )

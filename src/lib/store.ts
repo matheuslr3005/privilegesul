@@ -12,6 +12,16 @@ export const store = {
   smx: 0, // smoothed pointer
   smy: 0,
   intro: 0, // 0..1 hero intro progress
+  // --- cinematic opening (driven by Preloader's GSAP timeline, read by the 3D scene)
+  cine: false, // opening running
+  revealed: false, // portal opened: hero video may show
+  asm: 0, // 0..1 emblem assembles at the centre
+  eng: 0, // 0..1 converging particle swarm
+  k: 1, // emblem zoom during the fly-through
+  kMax: 6, // zoom at which the emblem has left the screen
+  mask: 99, // portal ellipse half-height (screen units, 99 = fully open)
+  flash: 0, // light burst
+  faceFade: 1, // emblem face opacity (fades so the portal shows the video)
   glReady: false,
   vw: 1,
   vh: 1,

@@ -5,7 +5,7 @@ Casa noturna de Xangri-lá (RS): **jovem, premium e cheia de energia**. Meta: um
 
 ## Marca
 - Cor da marca: **rosa/magenta `#e8088a`** (logo oficial: oval branco com "P" rosa) sobre azul-marinho profundo `#050816`.
-- Logo para a abertura: o oval com P em fundo rosa (perfil oficial do Instagram).
+- Logo oficial: oval branco com P rosa (perfil do Instagram); em 3D é o emblema com aro cromado, face gravada e P rosa.
 - Tipografia: Barlow Condensed 900 em caixa alta para títulos grandes; Manrope para texto; Unbounded só no wordmark.
 - Conteúdo real: agenda "Semana de Réveillon 2027" em `src/data/events.ts` (Livinho 26/12, Panda 27/12, Artbat 28/12,
   Rayo Festival 29/12, Reabertura Tropical 30/12, Réveillon 31/12, Orochi 02/01). Endereço: Estrada do Mar (RS 389), Xangri-lá.
@@ -21,7 +21,11 @@ Casa noturna de Xangri-lá (RS): **jovem, premium e cheia de energia**. Meta: um
 - Substituir por fotos/vídeos oficiais assim que o cliente enviar.
 
 ## Movimento e 3D (o que já funciona e deve continuar)
-- Abertura rosa com iris que colapsa no logo; hero com texto gigante em máscara; agenda em scroll horizontal com cards
+- Abertura cinematográfica dentro do canvas 3D (`Preloader.tsx` + `store.cine/asm/k/mask`): partículas convergem no escuro,
+  o emblema se monta (P se desenha), ignição de luz, e a câmera atravessa o oval que vira portal para o vídeo do hero.
+  Tem botão "Pular", versão rápida para quem já viu (sessionStorage) e respeita prefers-reduced-motion.
+  Em dev, abrir `/#cine` pausa a abertura e `window.__cine.time(t)` percorre a timeline.
+- Hero com texto gigante em máscara; agenda em scroll horizontal com cards
   que inclinam e acompanham a velocidade do scroll; magnetic buttons; cursor customizado.
 - 3D: emblem oval + P rosa polido, com fluxos de partículas azul/rosa convergindo ("onde as energias se encontram").
 

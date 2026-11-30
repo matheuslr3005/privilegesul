@@ -1,17 +1,17 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, ShaderMaterial } from 'three'
+import { AdditiveBlending, BufferAttribute, BufferGeometry, Points, ShaderMaterial } from 'three'
 import { store } from '../lib/store'
 
 const vert = /* glsl */ `
   attribute vec4 aRand;
-  uniform float uTime, uPixel, uSize, uSpeed, uSwirl;
+  uniform float uTime, uPixel, uSize, uSpeed, uSwirl, uR0, uR1;
   varying vec3 vC;
   varying float vA;
   void main() {
     float t = fract(uTime * uSpeed * (0.5 + aRand.x * 0.5) + aRand.x * 9.0);
     float e = pow(t, 1.5);
-    float r = mix(6.2, 1.55, e);
+    float r = mix(uR0, uR1, e);
     float ang = aRand.x * 6.2831 + t * (2.4 + uSwirl) * aRand.y + aRand.w * 6.2831;
     float y = (aRand.z - 0.5) * 2.4 * (1.0 - e * 0.75);
     vec3 p = vec3(cos(ang) * r, y, sin(ang) * r);
@@ -41,7 +41,8 @@ const frag = /* glsl */ `
  * "Onde as energias se encontram": blue and pink streams spiral in and converge on the emblem.
  * Lives inside the emblem group so it follows it around the page.
  */
-export function Energy({ count }: { count: number }) {
+export function Energy({ count, intro = false }: { count: number; intro?: boolean }) {
+  const pts = useRef<Points>(null!)
   const geo = useMemo(() => {
     const g = new BufferGeometry()
     const rand = new Float32Array(count * 4)
@@ -67,8 +68,10 @@ export function Energy({ count }: { count: number }) {
         uniforms: {
           uTime: { value: 0 },
           uPixel: { value: 1 },
-          uSize: { value: 15 },
-          uSpeed: { value: 0.07 },
+          uSize: { value: intro ? 20 : 15 },
+          uR0: { value: intro ? 11 : 6.2 },
+          uR1: { value: intro ? 1.25 : 1.55 },
+          uSpeed: { value: intro ? 0.16 : 0.07 },
           uSwirl: { value: 0 },
           uOpacity: { value: 0.75 },
         },
@@ -80,10 +83,16 @@ export function Energy({ count }: { count: number }) {
     const u = mat.uniforms
     u.uTime.value = state.clock.elapsedTime
     u.uPixel.value = state.gl.getPixelRatio()
+    if (intro) {
+      pts.current.visible = store.cine && store.eng > 0.001
+      u.uOpacity.value = store.eng * 0.95
+      u.uSwirl.value = 3.5
+      return
+    }
+    u.uOpacity.value = store.cine ? 0 : 0.75
     u.uSwirl.value = Math.min(6, Math.abs(store.vel) * 0.004) + Math.abs(store.smx) * 0.8
     u.uSpeed.value = 0.07 + Math.min(0.12, Math.abs(store.vel) * 0.00012)
-    void new Color()
   })
 
-  return <points geometry={geo} material={mat} frustumCulled={false} rotation={[1.05, 0, 0.35]} />
+  return <points ref={pts} geometry={geo} material={mat} frustumCulled={false} rotation={intro ? [0.55, 0, 0.2] : [1.05, 0, 0.35]} />
 }

@@ -7,6 +7,9 @@ import {
   ExtrudeGeometry,
   Group,
   Mesh,
+  MeshBasicMaterial,
+  MeshPhysicalMaterial,
+  TubeGeometry,
   NoColorSpace,
   Path,
   RepeatWrapping,
@@ -15,7 +18,7 @@ import {
   Vector3,
 } from 'three'
 import { store } from '../lib/store'
-import { damp, easeOutBack, keys } from '../lib/math'
+import { clamp, damp, easeOutBack, keys, smooth } from '../lib/math'
 import { Energy } from './Energy'
 
 const TAU = Math.PI * 2
@@ -112,6 +115,10 @@ export function Emblem() {
   const orbit = useRef<Group>(null!)
   const bead = useRef<Mesh>(null!)
   const casa = useRef({ v: 0 })
+  const faceMat = useRef<MeshPhysicalMaterial>(null!)
+  const inlayMat = useRef<MeshBasicMaterial>(null!)
+  const stem = useRef<Group>(null!)
+  const orbitG = useRef<Group>(null!)
 
   const { map, bumpMap } = useMemo(makeFace, [])
   const rim = useMemo(() => ring(1.68, 1.0, 1.46, 0.78, 0.16, 0.05), [])
@@ -131,12 +138,48 @@ export function Emblem() {
     [],
   )
 
+  const bowlGeo = useMemo(() => new TubeGeometry(bowl, 72, 0.058, 16, false), [bowl])
+  const bowlShadow = useMemo(() => new TubeGeometry(bowl, 72, 0.06, 14, false), [bowl])
+
+  /** P draws itself: stem first, then the bowl. */
+  const drawP = (stemP: number, bowlP: number) => {
+    stem.current.scale.y = Math.max(0.0001, stemP)
+    stem.current.position.y = 0.67 * (1 - stemP)
+    const n = (bowlGeo.index?.count ?? 0) / 6
+    bowlGeo.setDrawRange(0, Math.floor(n * bowlP) * 6)
+    bowlShadow.setDrawRange(0, Math.floor(n * bowlP) * 6)
+  }
+
   useFrame((state, dt) => {
     const t = state.clock.elapsedTime
     const s = store.s
     const g = root.current
     const intro = easeOutBack(Math.min(1, store.intro))
     const m = store.mobile
+
+    // ---- cinematic opening: assemble at the centre, then fly through the oval
+    if (store.cine) {
+      const a = store.asm
+      const S0 = m ? 0.62 : 1.15
+      g.visible = a > 0.001 && store.k < store.kMax * 1.15
+      if (!g.visible) return
+      g.scale.setScalar(Math.max(0.0001, S0 * easeOutBack(clamp(a)) * store.k))
+      g.position.set(0, 0, 0)
+      spin.current.rotation.y = (1 - a) * -1.7 + Math.sin(t * 0.5) * 0.12 + store.smx * 0.25
+      spin.current.rotation.x = -store.smy * 0.15
+      spin.current.rotation.z = (1 - a) * 0.5
+      drawP(smooth(clamp((a - 0.45) / 0.3)), smooth(clamp((a - 0.7) / 0.3)))
+      faceMat.current.opacity = store.faceFade
+      inlayMat.current.opacity = store.faceFade
+      orbitG.current.visible = a > 0.85 && store.faceFade > 0.9
+      orbit.current.rotation.z = t * 0.12
+      bead.current.position.set(Math.cos(t * 0.9) * 2.35, Math.sin(t * 0.9) * 1.5, 0)
+      return
+    }
+    drawP(1, 1)
+    faceMat.current.opacity = 1
+    inlayMat.current.opacity = 1
+    orbitG.current.visible = true
 
     // hero: scroll-linked. "A casa": time-based spring, so it shows up fast the moment you arrive.
     const heroVis = keys(s, [[0, 1], [0.8, 1], [1.45, 0]])
@@ -181,12 +224,14 @@ export function Emblem() {
         </mesh>
         {/* pink inlay between bezel and face */}
         <mesh geometry={inlay} position={[0, 0, 0.1]}>
-          <meshBasicMaterial color="#ff2fa0" toneMapped={false} />
+          <meshBasicMaterial ref={inlayMat} color="#ff2fa0" toneMapped={false} transparent />
         </mesh>
         {/* engraved pearl face */}
         <mesh position={[0, 0, 0.075]} scale={[1.45, 0.77, 1]}>
           <circleGeometry args={[1, 160]} />
           <meshPhysicalMaterial
+            ref={faceMat}
+            transparent
             map={map}
             bumpMap={bumpMap}
             bumpScale={1.6}
@@ -200,26 +245,23 @@ export function Emblem() {
         {/* the P, with a soft dark emboss behind it */}
         <group position={[-0.17, -0.06, 0.13]}>
           <group position={[0.035, -0.035, -0.035]}>
-            <mesh>
-              <cylinderGeometry args={[0.06, 0.06, 1.34, 24]} />
-              <meshStandardMaterial color="#3a0a2a" transparent opacity={0.35} />
-            </mesh>
-            <mesh>
-              <tubeGeometry args={[bowl, 72, 0.06, 14, false]} />
+            <mesh geometry={bowlShadow}>
               <meshStandardMaterial color="#3a0a2a" transparent opacity={0.35} />
             </mesh>
           </group>
-          <mesh>
-            <cylinderGeometry args={[0.058, 0.058, 1.34, 28]} />
-            <meshPhysicalMaterial {...pinkGloss} />
-          </mesh>
-          <mesh>
-            <tubeGeometry args={[bowl, 72, 0.058, 16, false]} />
+          <group ref={stem}>
+            <mesh>
+              <cylinderGeometry args={[0.058, 0.058, 1.34, 28]} />
+              <meshPhysicalMaterial {...pinkGloss} />
+            </mesh>
+          </group>
+          <mesh geometry={bowlGeo}>
             <meshPhysicalMaterial {...pinkGloss} />
           </mesh>
         </group>
 
         {/* orbit */}
+        <group ref={orbitG}>
         <group ref={orbit}>
           <Line points={pts} color="#ff3aa6" lineWidth={1.3} dashed dashSize={0.16} gapSize={0.1} transparent opacity={0.9} />
           <Line points={orbitPts(2.62, 1.7)} color="#ffffff" lineWidth={0.8} transparent opacity={0.28} />
@@ -228,6 +270,7 @@ export function Emblem() {
           <sphereGeometry args={[0.075, 24, 24]} />
           <meshBasicMaterial color="#ff5fb8" toneMapped={false} />
         </mesh>
+        </group>
       </group>
     </group>
   )

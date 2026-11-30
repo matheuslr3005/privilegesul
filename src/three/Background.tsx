@@ -16,7 +16,7 @@ const vert = /* glsl */ `
 // the hero party video (drone over the crowd) and the Xangri-lá sunset photo (section "A casa").
 const frag = /* glsl */ `
   uniform vec3 uTop, uBot, uAcc;
-  uniform float uTime, uAspect, uVideoMix, uImgMix, uVideoAspect, uImgAspect;
+  uniform float uTime, uAspect, uVideoMix, uImgMix, uVideoAspect, uImgAspect, uMask, uFlash;
   uniform vec2 uGlow;
   uniform sampler2D uVideo, uImg;
   varying vec2 vUv;
@@ -61,6 +61,14 @@ const frag = /* glsl */ `
       float shade = mix(0.42, 0.95, smoothstep(0.05, 0.75, vUv.x));
       col = mix(col, im * shade, uImgMix);
     }
+    // cinematic portal: only the inside of the growing oval is visible, pink light on its edge
+    vec2 p = (vUv - 0.5) * vec2(uAspect, 1.0);
+    float r = length(p / vec2(uMask * 1.883, uMask));
+    float inside = 1.0 - smoothstep(0.985, 1.0, r);
+    float rim = exp(-pow((r - 1.0) * 26.0, 2.0)) * step(uMask, 5.0);
+    col = mix(vec3(0.0), col, inside);
+    col += vec3(1.0, 0.18, 0.62) * rim * 1.6 * (1.0 - smoothstep(0.9, 1.3, uMask * 1.0));
+    col += vec3(1.0, 0.55, 0.85) * uFlash * 0.55;
     gl_FragColor = vec4(col, 1.0);
   }
 `
@@ -92,6 +100,8 @@ export function Background() {
           uImg: { value: blank() },
           uImgAspect: { value: 16 / 9 },
           uImgMix: { value: 0 },
+          uMask: { value: 99 },
+          uFlash: { value: 0 },
         },
       }),
     [],
@@ -159,8 +169,10 @@ export function Background() {
     u.uAspect.value = state.size.width / state.size.height
 
     // video only lives in the hero; pause it elsewhere to save battery
-    const vm = flags.videoReady ? keys(s, [[0, 0.95], [0.7, 0.8], [1.3, 0]]) * smooth(Math.min(1, store.intro)) : 0
+    const vm = flags.videoReady ? keys(s, [[0, 0.95], [0.7, 0.8], [1.3, 0]]) * (store.revealed ? 1 : smooth(Math.min(1, store.intro))) : 0
     u.uVideoMix.value = vm
+    u.uMask.value = store.mask
+    u.uFlash.value = store.flash
     if (flags.video) {
       if (s > 1.5 && !flags.video.paused) flags.video.pause()
       else if (s <= 1.5 && flags.video.paused && flags.videoReady) flags.video.play().catch(() => {})

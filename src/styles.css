@@ -276,41 +276,39 @@ footer {
   opacity: 1;
 }
 
-/* ---------- preloader (brand pink) ---------- */
+/* ---------- cinematic opening ---------- */
 .pre {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: var(--pink);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
+  pointer-events: none;
   color: #fff;
 }
-.pre__inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 34px;
+.pre__cover {
+  position: absolute;
+  inset: 0;
+  background: #000;
 }
-.pre__emblem {
-  width: clamp(190px, 26vw, 360px);
-  filter: drop-shadow(0 24px 40px rgba(90, 0, 50, 0.35));
+.pre__ui > * {
+  position: absolute;
 }
 .pre__word {
+  left: 0;
+  right: 0;
+  top: calc(50% + clamp(120px, 26vh, 250px));
   display: flex;
+  justify-content: center;
   overflow: hidden;
   font-family: var(--wide);
   font-weight: 300;
-  letter-spacing: 0.4em;
-  font-size: clamp(11px, 1.3vw, 15px);
-  padding-left: 0.4em;
+  letter-spacing: 0.5em;
+  font-size: clamp(11px, 1.3vw, 16px);
+  padding-left: 0.5em;
 }
 .pre__word span {
   display: inline-block;
 }
 .pre__count {
-  position: absolute;
   left: var(--pad);
   right: var(--pad);
   bottom: 26px;
@@ -321,7 +319,7 @@ footer {
 .pre__count span {
   font-family: var(--cond);
   font-weight: 900;
-  font-size: clamp(4rem, 12vw, 9rem);
+  font-size: clamp(3.4rem, 9vw, 7rem);
   line-height: 0.8;
 }
 .pre__count small {
@@ -329,6 +327,34 @@ footer {
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
+  color: var(--muted);
+}
+.pre__skip {
+  top: 24px;
+  right: var(--pad);
+  pointer-events: auto;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: background 0.3s, border-color 0.3s;
+}
+.pre__skip:hover {
+  background: var(--pink);
+  border-color: var(--pink);
+}
+/* hide site chrome while the opening plays */
+.nav,
+.side {
+  transition: opacity 0.8s var(--ease);
+}
+.is-cine .nav,
+.is-cine .side {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* ---------- nav ---------- */

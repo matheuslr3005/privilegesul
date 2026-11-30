@@ -9,7 +9,7 @@ npm run build    # produção -> dist/
 ```
 
 ## O que tem
-- Abertura rosa com o logo (iris que colapsa no oval) e contador.
+- Abertura cinematográfica 3D: energia converge, o logo se monta, a câmera atravessa o oval e revela o hero (com "Pular").
 - Hero com tipografia gigante, emblem 3D e partículas azul/rosa convergindo nele.
 - **Agenda real da Semana de Réveillon 2027** em scroll horizontal (cards coloridos, tilt, skew por velocidade).
 - Seção "A casa", ingressos com contagem regressiva, lista (cadastro), rodapé em colunas.
