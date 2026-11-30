@@ -8,6 +8,8 @@ import { Manifesto } from './components/Manifesto'
 import { Events } from './components/Events'
 import { Experience } from './components/Experience'
 import { Tickets } from './components/Tickets'
+import { Newsletter } from './components/Newsletter'
+import { SideNav } from './components/SideNav'
 import { Footer } from './components/Footer'
 import { useSmoothScroll } from './lib/useSmoothScroll'
 
@@ -21,12 +23,14 @@ export default function App() {
       <Cursor />
       <Preloader onDone={() => setStarted(true)} />
       <Nav />
+      <SideNav />
       <main>
         <Hero started={started} />
         <Manifesto />
         <Events />
         <Experience />
         <Tickets />
+        <Newsletter />
         <Footer />
       </main>
     </>

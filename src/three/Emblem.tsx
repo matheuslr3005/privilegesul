@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { CatmullRomCurve3, ExtrudeGeometry, Group, Shape, Vector3 } from 'three'
 import { store } from '../lib/store'
 import { easeOutBack, keys } from '../lib/math'
+import { Energy } from './Energy'
 
 /**
  * The Privilège oval + P as a slow, polished pearl object.
@@ -48,11 +49,11 @@ export function Emblem() {
 
     // x / y / scale keyframes by section progress
     const m = store.mobile
-    const x = m ? 0 : keys(s, [[0, 2.35], [1, 3.4], [1.7, 0], [2.8, 2.7], [3.9, 2.7], [4.6, 0]])
+    const x = m ? 0 : keys(s, [[0, 2.3], [0.9, 2.3], [1.6, 2.3], [2.8, 2.5], [3.9, 2.5]])
     const y = m
-      ? keys(s, [[0, 1.55], [1, 3.2], [2.8, 2.2], [3.9, 2.2], [4.6, 4]])
-      : keys(s, [[0, 0.05], [1, 1.1], [1.7, 3.4], [2.8, 0], [3.9, 0], [4.6, 3.4]])
-    const sc = keys(s, [[0, 1], [1, 0.55], [1.7, 0.01], [2.6, 0.01], [3.0, 1.1], [3.9, 1.1], [4.6, 0.01]]) * (m ? 0.5 : 0.9)
+      ? keys(s, [[0, 1.9], [1, 3.4], [2.8, 2.5], [3.9, 2.5], [4.3, 4.2]])
+      : keys(s, [[0, 0.1], [1, 1.2], [1.7, 3.4], [2.8, 0.0], [3.9, 0.0], [4.3, 3.4]])
+    const sc = keys(s, [[0, 1], [1, 0.7], [1.7, 0.01], [2.6, 0.01], [3.0, 1.05], [3.9, 1.05], [4.25, 0.01]]) * (m ? 0.55 : 0.95)
 
     g.visible = sc > 0.02 && store.intro > 0.001
     if (!g.visible) return
@@ -67,6 +68,7 @@ export function Emblem() {
 
   return (
     <group ref={root}>
+      <Energy count={store.mobile ? 900 : 2200} />
       <group ref={spin}>
         <mesh geometry={shell}>
           <meshPhysicalMaterial
@@ -83,11 +85,11 @@ export function Emblem() {
         <group position={[-0.17, -0.06, 0.2]}>
           <mesh>
             <cylinderGeometry args={[0.055, 0.055, 1.34, 28]} />
-            <meshStandardMaterial color="#070d22" metalness={0.2} roughness={0.35} />
+            <meshStandardMaterial color="#e8088a" emissive="#e8088a" emissiveIntensity={0.25} metalness={0.1} roughness={0.35} />
           </mesh>
           <mesh>
             <tubeGeometry args={[bowl, 72, 0.055, 16, false]} />
-            <meshStandardMaterial color="#070d22" metalness={0.2} roughness={0.35} />
+            <meshStandardMaterial color="#e8088a" emissive="#e8088a" emissiveIntensity={0.25} metalness={0.1} roughness={0.35} />
           </mesh>
         </group>
       </group>

@@ -5,7 +5,7 @@ import { SplitText } from 'gsap/SplitText'
 import { useGSAP } from '@gsap/react'
 import { Countdown } from './Countdown'
 import { Magnetic } from './Magnetic'
-import { NEXT_EVENT_ISO } from '../data/events'
+import { NEXT, NEXT_EVENT_ISO, SEASON } from '../data/events'
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
@@ -38,18 +38,18 @@ export function Tickets() {
   return (
     <section id="ingressos" className="tix" data-scene ref={root}>
       <p className="eyebrow">Ingressos</p>
-      <h2 className="tix__title">
-        <span className="ln">Reserve a</span>
-        <span className="ln">
-          <em>sua</em> noite.
-        </span>
+      <h2 className="tix__title display">
+        <span className="ln">Garanta</span>
+        <span className="ln ln--pink">o seu</span>
       </h2>
 
       <div className="tix__row">
         <div className="tix__info fade">
-          <p className="eyebrow">Próxima noite</p>
-          <p className="tix__name">Panda</p>
-          <p className="tix__when">Domingo, 27 de dezembro · 21h</p>
+          <p className="eyebrow">Começa em · {SEASON}</p>
+          <p className="tix__name">{NEXT.title}</p>
+          <p className="tix__when">
+            {NEXT.weekday}, {NEXT.day} de dezembro · {NEXT.time}
+          </p>
           <Countdown iso={NEXT_EVENT_ISO} big />
         </div>
 

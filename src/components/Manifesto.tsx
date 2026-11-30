@@ -12,7 +12,7 @@ export function Manifesto() {
   useGSAP(
     () => {
       const text = root.current!.querySelector<HTMLElement>('.manifesto__text')!
-      const split = SplitText.create(text, { type: 'words' })
+      const split = SplitText.create(text, { type: 'words', wordsClass: 'w' })
       gsap.fromTo(
         split.words,
         { opacity: 0.14 },
@@ -39,8 +39,7 @@ export function Manifesto() {
     <section className="manifesto" data-scene ref={root}>
       <p className="eyebrow fade">O Privilège</p>
       <p className="manifesto__text">
-        Na Estrada do Mar, em Xangri-lá, pessoas, música e estilo se encontram. Um lugar para chegar bem, ficar à
-        vontade e deixar a noite acontecer.
+        Na Estrada do Mar, em Xangri-lá, pessoas, música e estilo se <b>encontram</b>. Uma noite de cada vez, a <b>magia</b> acontece.
       </p>
     </section>
   )

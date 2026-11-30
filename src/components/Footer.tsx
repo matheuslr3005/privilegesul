@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { Magnetic } from './Magnetic'
+import { Emblem } from './Logo'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -16,10 +16,10 @@ export function Footer() {
       gsap.from('.foot .fade', {
         y: 30,
         opacity: 0,
-        stagger: 0.12,
+        stagger: 0.1,
         duration: 1.4,
         ease: 'expo.out',
-        scrollTrigger: { trigger: '.foot__grid', start: 'top 85%' },
+        scrollTrigger: { trigger: '.foot__cols', start: 'top 88%' },
       })
       gsap.from('.foot__word', {
         opacity: 0,
@@ -34,25 +34,23 @@ export function Footer() {
 
   return (
     <footer id="local" className="foot" data-scene ref={root}>
-      <p className="eyebrow fade">Localização</p>
-      <div className="foot__grid">
+      <Emblem className="foot__emblem fade" />
+
+      <div className="foot__cols">
         <div className="fade">
-          <h2 className="foot__addr">
-            Estrada do Mar,
-            <br />
-            <em>Xangri-lá</em> — RS
-          </h2>
-          <Magnetic className="btn btn--line" href={MAPS} target="_blank" rel="noreferrer" strength={0.2}>
-            Abrir no mapa <i>↗</i>
-          </Magnetic>
+          <p className="eyebrow">Ingressos</p>
+          <a href="#ingressos" data-cursor="hover">Garantir ingresso</a>
+          <a href="#agenda" data-cursor="hover">Agenda</a>
         </div>
-        <div className="foot__social fade">
-          <a href="https://www.instagram.com/privilegesul/" target="_blank" rel="noreferrer" data-cursor="hover">
-            @privilegesul <i>↗</i>
-          </a>
-          <a href="https://www.instagram.com/privilegebrasil/" target="_blank" rel="noreferrer" data-cursor="hover">
-            @privilegebrasil <i>↗</i>
-          </a>
+        <div className="fade">
+          <p className="eyebrow">Localização</p>
+          <p>Estrada do Mar (RS 389)<br />Xangri-lá — RS</p>
+          <a href={MAPS} target="_blank" rel="noreferrer" data-cursor="hover">Abrir no mapa ↗</a>
+        </div>
+        <div className="fade">
+          <p className="eyebrow">Siga</p>
+          <a href="https://www.instagram.com/privilegesul/" target="_blank" rel="noreferrer" data-cursor="hover">@privilegesul ↗</a>
+          <a href="https://www.instagram.com/privilegebrasil/" target="_blank" rel="noreferrer" data-cursor="hover">@privilegebrasil ↗</a>
         </div>
       </div>
 

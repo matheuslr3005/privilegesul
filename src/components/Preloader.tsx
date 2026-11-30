@@ -6,38 +6,53 @@ import { store } from '../lib/store'
 
 type Props = { onDone: () => void }
 
-/** Quiet intro: the oval draws itself, the wordmark fades in, the curtain lifts. No buttons. */
+/**
+ * Opening: brand-pink screen, the oval pops in, the P draws itself, a counter runs,
+ * then the whole pink field collapses into the logo (iris) revealing the site.
+ */
 export function Preloader({ onDone }: Props) {
   const root = useRef<HTMLDivElement>(null)
+  const counter = useRef<HTMLSpanElement>(null)
 
   useGSAP(
     () => {
       const q = gsap.utils.selector(root)
-      const oval = q('.emblem-oval')[0] as unknown as SVGGeometryElement | undefined
       const p = q('.emblem-p')[0] as unknown as SVGGeometryElement | undefined
-      const dash = (el?: SVGGeometryElement) => {
-        if (!el) return
-        const l = el.getTotalLength()
-        gsap.set(el, { strokeDasharray: l, strokeDashoffset: l })
+      if (p) {
+        const l = p.getTotalLength()
+        gsap.set(p, { strokeDasharray: l, strokeDashoffset: l })
       }
-      dash(oval)
-      dash(p)
+      gsap.set(q('.pre__emblem'), { scale: 0, rotate: -12 })
+      gsap.set(root.current, { clipPath: 'circle(150% at 50% 50%)' })
 
+      const n = { v: 0 }
       const tl = gsap.timeline()
-      tl.to(oval ?? {}, { strokeDashoffset: 0, duration: 1.7, ease: 'power2.inOut' }, 0)
-        .to(p ?? {}, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.out' }, 0.7)
-        .from(q('.pre__word'), { opacity: 0, y: 12, duration: 1.2, ease: 'power2.out' }, 1.2)
+      tl.to(q('.pre__emblem'), { scale: 1, rotate: 0, duration: 1.4, ease: 'elastic.out(1, 0.55)' }, 0.15)
+        .to(p ?? {}, { strokeDashoffset: 0, duration: 1.1, ease: 'power3.inOut' }, 0.7)
+        .from(q('.pre__word span'), { yPercent: 120, stagger: 0.05, duration: 1, ease: 'expo.out' }, 1)
+        .to(
+          n,
+          {
+            v: 100,
+            duration: 2.1,
+            ease: 'power2.inOut',
+            onUpdate: () => {
+              if (counter.current) counter.current.textContent = String(Math.round(n.v)).padStart(3, '0')
+            },
+          },
+          0.1,
+        )
         .add(() => {
           const go = () => {
             if (!store.glReady) return void setTimeout(go, 100)
             gsap
               .timeline()
-              .to(q('.pre__inner'), { opacity: 0, y: -10, duration: 0.7, ease: 'power2.in' })
-              .add(() => onDone(), '-=0.2')
-              .to(root.current, { yPercent: -100, duration: 1.3, ease: 'expo.inOut' }, '-=0.1')
+              .to(q('.pre__emblem'), { scale: 1.08, duration: 0.4, ease: 'power2.out' })
+              .add(() => onDone(), '>-0.05')
+              .to(root.current, { clipPath: 'circle(0% at 50% 50%)', duration: 1.35, ease: 'expo.inOut' }, '<')
               .set(root.current, { display: 'none' })
           }
-          setTimeout(go, 500)
+          setTimeout(go, 250)
         })
     },
     { scope: root },
@@ -47,7 +62,15 @@ export function Preloader({ onDone }: Props) {
     <div className="pre" ref={root} role="status" aria-label="Carregando">
       <div className="pre__inner">
         <Emblem className="pre__emblem" draw />
-        <span className="pre__word">PRIVILÈGE</span>
+        <div className="pre__word" aria-hidden>
+          {'PRIVILÈGE'.split('').map((c, i) => (
+            <span key={i}>{c}</span>
+          ))}
+        </div>
+      </div>
+      <div className="pre__count">
+        <span ref={counter}>000</span>
+        <small>Xangri-lá · RS</small>
       </div>
     </div>
   )

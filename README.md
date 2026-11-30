@@ -1,6 +1,6 @@
 # Privilège Xangri-lá — site demo
 
-Site imersivo (React + Three.js/R3F + GSAP + Lenis) para o Privilège Xangri-lá.
+Site imersivo (React + Three.js/R3F + GSAP + Lenis). Diretrizes de marca e do que evitar: ver `CLAUDE.md`.
 
 ```bash
 npm install
@@ -9,12 +9,13 @@ npm run build    # produção -> dist/
 ```
 
 ## O que tem
-- Direção premium (ver `CLAUDE.md`): tipografia serifada, paleta marinho/marfim, motion lento.
-- Cena 3D discreta (R3F): emblema oval+P polido que acompanha o scroll, fundo em seda azul, bloom/grain sutis.
-- Agenda editorial com preview flutuante, seção "A casa" em passos, ingressos com contagem regressiva, rodapé com wordmark.
+- Abertura rosa com o logo (iris que colapsa no oval) e contador.
+- Hero com tipografia gigante, emblem 3D e partículas azul/rosa convergindo nele.
+- **Agenda real da Semana de Réveillon 2027** em scroll horizontal (cards coloridos, tilt, skew por velocidade).
+- Seção "A casa", ingressos com contagem regressiva, lista (cadastro), rodapé em colunas.
 
 ## Para trocar pelo conteúdo oficial (TODO cliente)
-- `src/data/events.ts` — eventos, datas, `ticketUrl` reais e `NEXT_EVENT_ISO`.
-- `src/components/EventCard.tsx` — `.poster__art` é uma arte tipográfica; trocar por posters/fotos oficiais.
-- Números da seção "manifesto" (`Manifesto.tsx`) e textos da "experiência" são provisórios.
-- Fonte do logotipo é aproximada (Unbounded); trocar pelo arquivo oficial, e o emblema 3D (`src/three/Emblem.tsx`) pode virar um GLB do logo vetorial.
+- `src/data/events.ts` — links de ingresso reais (`ticketUrl`); artes dos cards (hoje tipográficas).
+- Fotos/vídeo do espaço e das noites: hero e agenda ganham muito com mídia real (a principal lição dos sites de referência).
+- `src/components/Newsletter.tsx` — o envio é simulado; ligar a um serviço de e-mail/CRM.
+- Textos de "A casa" são provisórios.

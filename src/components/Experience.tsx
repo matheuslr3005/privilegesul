@@ -8,17 +8,17 @@ gsap.registerPlugin(ScrollTrigger)
 // TODO (cliente): textos provisórios, revisar com a equipe do Privilège.
 const ITEMS = [
   {
-    n: 'I',
+    n: '01',
     t: 'O lugar',
     p: 'À beira da Estrada do Mar, em Xangri-lá, um endereço desenhado para receber com sofisticação e conforto.',
   },
   {
-    n: 'II',
+    n: '02',
     t: 'As noites',
     p: 'Do show nacional ao headliner internacional, cada noite é pensada com curadoria e cuidado em cada detalhe.',
   },
   {
-    n: 'III',
+    n: '03',
     t: 'As pessoas',
     p: 'Onde as energias se encontram: uma comunidade que valoriza bons encontros e boas companhias.',
   },
@@ -56,7 +56,7 @@ export function Experience() {
             {ITEMS.map((it, i) => (
               <article key={it.n} className={`xp__item ${i === active ? 'is-active' : ''} ${i < active ? 'is-past' : ''}`}>
                 <span className="xp__n">{it.n}</span>
-                <h2 className="xp__t">{it.t}</h2>
+                <h2 className="xp__t display">{it.t}</h2>
                 <p className="xp__p">{it.p}</p>
               </article>
             ))}

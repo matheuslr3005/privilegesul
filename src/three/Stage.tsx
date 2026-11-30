@@ -14,7 +14,7 @@ function Studio() {
     <Environment resolution={256} frames={1} background={false}>
       <Lightformer form="rect" intensity={6} position={[-4, 5, 3]} rotation-x={Math.PI / 2.4} scale={[10, 4, 1]} color="#dfe8ff" />
       <Lightformer form="rect" intensity={3.4} position={[6, 1, 3]} rotation-y={-Math.PI / 2.2} scale={[6, 5, 1]} color="#fff4e6" />
-      <Lightformer form="rect" intensity={1.6} position={[-7, -1, -2]} rotation-y={Math.PI / 2} scale={[6, 4, 1]} color="#5b7fe0" />
+      <Lightformer form="rect" intensity={2.2} position={[-7, -1, -2]} rotation-y={Math.PI / 2} scale={[6, 4, 1]} color="#e8088a" />
       <Lightformer form="ring" intensity={1.2} position={[0, 0, -8]} scale={6} color="#ffffff" />
     </Environment>
   )
@@ -52,7 +52,7 @@ export function Stage() {
         <Rig />
         <Emblem />
         <EffectComposer multisampling={0} enableNormalPass={false}>
-          <Bloom intensity={0.35} luminanceThreshold={0.85} luminanceSmoothing={0.3} mipmapBlur radius={0.6} />
+          <Bloom intensity={0.7} luminanceThreshold={0.55} luminanceSmoothing={0.3} mipmapBlur radius={0.6} />
           <Noise opacity={0.045} blendFunction={BlendFunction.SOFT_LIGHT} />
           <Vignette eskil={false} offset={0.3} darkness={0.75} />
         </EffectComposer>

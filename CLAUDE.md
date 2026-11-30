@@ -1,22 +1,31 @@
 # Privilège Xangri-lá — diretrizes do projeto
 
-Privilège é uma casa **de alto padrão, premium e socialite**. O site precisa parecer uma marca de luxo:
-limpo, silencioso, elegante, com muito respiro. Movimento e 3D existem, mas sempre **sutis e a serviço da marca**.
+Casa noturna de Xangri-lá (RS): **jovem, premium e cheia de energia**. Meta: um site de nível Ushuaïa / Bootshaus
+(referências de layout e estrutura), com muito motion e 3D — mas com a **cara da marca Privilège**.
 
-## Direção visual (obrigatória)
-- Tipografia: serifada editorial (Cormorant) para títulos, Manrope light para texto, Unbounded só no wordmark.
-- Paleta: azul-marinho profundo da marca + marfim. Vinho/bordô só como toque muito discreto. Sem cores saturadas.
-- Muito espaço em branco, linhas finas (hairline), cantos retos ou levemente arredondados, textos curtos.
-- 3D: peça única e polida (emblema oval + P), movimento lento. Luz suave, nada que lembre pista de dança.
-- Motion: lento, com ease longo (expo/power), reveals em máscara, parallax mínimo.
+## Marca
+- Cor da marca: **rosa/magenta `#e8088a`** (logo oficial: oval branco com "P" rosa) sobre azul-marinho profundo `#050816`.
+- Logo para a abertura: o oval com P em fundo rosa (perfil oficial do Instagram).
+- Tipografia: Barlow Condensed 900 em caixa alta para títulos grandes; Manrope para texto; Unbounded só no wordmark.
+- Conteúdo real: agenda "Semana de Réveillon 2027" em `src/data/events.ts` (Livinho 26/12, Panda 27/12, Artbat 28/12,
+  Rayo Festival 29/12, Reabertura Tropical 30/12, Réveillon 31/12, Orochi 02/01). Endereço: Estrada do Mar (RS 389), Xangri-lá.
+
+## Referências de layout
+- Ushuaïa Ibiza e Bootshaus: nav mínima (botão redondo de menu + logo central + botão de ingressos), hero de impacto,
+  cards de evento coloridos com bloco de data grande, indicador de seção lateral, lista/newsletter, rodapé em colunas.
+- Aproveitar estrutura e ritmo; **não copiar** identidade (vermelho, fontes, textos).
+
+## Movimento e 3D (o que já funciona e deve continuar)
+- Abertura rosa com iris que colapsa no logo; hero com texto gigante em máscara; agenda em scroll horizontal com cards
+  que inclinam e acompanham a velocidade do scroll; magnetic buttons; cursor customizado.
+- 3D: emblem oval + P rosa polido, com fluxos de partículas azul/rosa convergindo ("onde as energias se encontram").
 
 ## NÃO fazer (a menos que o cliente peça explicitamente)
-- Nada com cara de balada/discoteca: bola de espelhos, feixes/canhões de luz, laser, strobe, neon, glitter.
+- Nada com cara de discoteca anos 70: bola de espelhos, feixes/canhões de luz, laser, strobe, glitter.
 - Sem faixa/marquee de texto rolando na horizontal.
-- Sem trilha/som, botões "entrar com som/sem som", equalizador.
-- Sem cores gritantes, contagens em fonte pesada/gigante, botões giratórios chamativos, cursor vermelho grande.
-- Sem texto contornado (stroke) em fonte variável, sem gradientes "arco-íris" em tipografia.
-- Não inventar números, serviços ou fatos sobre a casa; marcar como provisório (TODO cliente).
+- Sem trilha/som nem botões "entrar com som/sem som".
+- Sem texto contornado (stroke) em fonte variável.
+- Não inventar números, serviços ou fatos; marcar como provisório (TODO cliente). Sem fotos/vídeos falsos: pedir os oficiais.
 
 ## Stack
 React + Vite + TypeScript, Three.js via R3F, GSAP (ScrollTrigger/SplitText), Lenis.
