@@ -1,8 +1,11 @@
+'use client'
+
 import { useEffect, useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Color, DataTexture, SRGBColorSpace, ShaderMaterial, TextureLoader, Vector2, VideoTexture } from 'three'
 import { store } from '../lib/store'
 import { colorAt, keys, smooth } from '../lib/math'
+import { clamp } from '../lib/math'
 import { ACC, BOT, TOP } from './palette'
 
 const vert = /* glsl */ `
@@ -16,7 +19,7 @@ const vert = /* glsl */ `
 // the hero party video (drone over the crowd) and the Xangri-lá sunset photo (section "A casa").
 const frag = /* glsl */ `
   uniform vec3 uTop, uBot, uAcc;
-  uniform float uTime, uAspect, uVideoMix, uImgMix, uVideoAspect, uImgAspect, uMask, uFlash;
+  uniform float uTime, uAspect, uVideoMix, uImgMix, uVideoAspect, uImgAspect, uMask, uFlash, uWarm, uStreak, uStreakX, uPulse;
   uniform vec2 uGlow;
   uniform sampler2D uVideo, uImg;
   varying vec2 vUv;
@@ -34,6 +37,8 @@ const frag = /* glsl */ `
   }
   // brand grade: keep photo detail, push shadows to navy, warm highlights toward pink
   vec3 grade(vec3 c) {
+    // golden hour: push toward amber/coral while uWarm is up, fade to the cool night grade as the page scrolls
+    c *= mix(vec3(1.0), vec3(1.16, 0.93, 0.78), uWarm);
     float l = dot(c, vec3(0.299, 0.587, 0.114));
     vec3 shadow = vec3(0.02, 0.03, 0.12);
     vec3 col = mix(shadow, c, 0.82);
@@ -48,7 +53,7 @@ const frag = /* glsl */ `
     float b = noise(q * vec2(2.4, 1.4) - vec2(uTime * .015, 0.));
     col += uAcc * (a * b) * .12;
     vec2 g = (vUv - uGlow) * vec2(uAspect, 1.0);
-    col += uAcc * exp(-dot(g, g) * 2.4) * .26;
+    col += uAcc * exp(-dot(g, g) * 2.4) * (.26 + uPulse * .22);
 
     if (uVideoMix > 0.001) {
       vec3 v = grade(texture2D(uVideo, cover(vUv, uVideoAspect)).rgb);
@@ -69,6 +74,10 @@ const frag = /* glsl */ `
     col = mix(vec3(0.0), col, inside);
     col += vec3(1.0, 0.18, 0.62) * rim * 1.6 * (1.0 - smoothstep(0.9, 1.3, uMask * 1.0));
     col += vec3(1.0, 0.55, 0.85) * uFlash * 0.55;
+    // contained light: one thin pink line with a moving head (no flicker)
+    float line = exp(-pow((vUv.y - 0.5) * 70.0, 2.0));
+    float head = exp(-pow((vUv.x - uStreakX) * 4.0, 2.0));
+    col += vec3(1.0, 0.1, 0.55) * line * (0.18 + head * 1.4) * uStreak;
     gl_FragColor = vec4(col, 1.0);
   }
 `
@@ -102,6 +111,10 @@ export function Background() {
           uImgMix: { value: 0 },
           uMask: { value: 99 },
           uFlash: { value: 0 },
+          uWarm: { value: 1 },
+          uStreak: { value: 0 },
+          uStreakX: { value: 0 },
+          uPulse: { value: 0 },
         },
       }),
     [],
@@ -159,29 +172,51 @@ export function Background() {
     }
   }, [mat, flags])
 
+  const accent = useMemo(() => new Color(), [])
+  const dark = useMemo(() => new Color('#05070f'), [])
+
   useFrame((state) => {
     const u = mat.uniforms
     const s = store.s
-    colorAt(s, TOP, u.uTop.value)
-    colorAt(s, BOT, u.uBot.value)
-    colorAt(s, ACC, u.uAcc.value)
+    const home = store.page === 'home'
     u.uTime.value = state.clock.elapsedTime
     u.uAspect.value = state.size.width / state.size.height
 
-    // video only lives in the hero; pause it elsewhere to save battery
-    const vm = flags.videoReady ? keys(s, [[0, 0.95], [0.7, 0.8], [1.3, 0]]) * (store.revealed ? 1 : smooth(Math.min(1, store.intro))) : 0
-    u.uVideoMix.value = vm
-    u.uMask.value = store.mask
-    u.uFlash.value = store.flash
-    if (flags.video) {
-      if (s > 1.5 && !flags.video.paused) flags.video.pause()
-      else if (s <= 1.5 && flags.video.paused && flags.videoReady) flags.video.play().catch(() => {})
+    if (home) {
+      colorAt(s, TOP, u.uTop.value)
+      colorAt(s, BOT, u.uBot.value)
+      colorAt(s, ACC, u.uAcc.value)
+    } else {
+      // event / plain pages: night floor tinted with the event colour
+      accent.set(store.accent)
+      u.uTop.value.lerp(dark, 0.1)
+      u.uBot.value.copy(accent).multiplyScalar(store.page === 'event' ? 0.28 : 0.13).lerp(dark, store.page === 'event' ? 0.35 : 0.5)
+      u.uAcc.value.lerp(accent, 0.08)
     }
-    u.uImgMix.value = flags.imgReady ? keys(s, [[2.4, 0], [2.85, 0.9], [3.9, 0.9], [4.35, 0]]) : 0
+
+    // ---- Hora Dourada: sunset photo first, the crowd video takes over once the night starts, the photo returns in "A casa"
+    const reveal = store.revealed ? 1 : smooth(Math.min(1, store.intro))
+    const heroImg = home ? keys(s, [[0, 0.95], [0.75, 0.6], [1.35, 0]]) * reveal : 0
+    const casaImg = home ? keys(s, [[2.4, 0], [2.85, 0.9], [3.9, 0.9], [4.35, 0]]) : 0
+    u.uImgMix.value = flags.imgReady ? Math.max(heroImg, casaImg) : 0
+    u.uWarm.value = home ? keys(s, [[0, 1], [0.9, 0.7], [1.6, 0], [2.4, 0], [2.85, 0.35], [3.9, 0.35], [4.35, 0]]) : 0
+    const vm = home && flags.videoReady ? keys(s, [[0.55, 0], [1.2, 0.85], [2.3, 0.85], [2.75, 0]]) : 0
+    u.uVideoMix.value = vm
+    if (flags.video) {
+      const need = home && s > 0.35 && s < 2.9
+      if (!need && !flags.video.paused) flags.video.pause()
+      else if (need && flags.video.paused && flags.videoReady) flags.video.play().catch(() => {})
+    }
+
+    u.uMask.value = home ? store.mask : 99
+    u.uFlash.value = store.flash
+    u.uStreak.value = store.streak
+    u.uStreakX.value = store.streakX
+    u.uPulse.value = clamp(store.kick * 0.6 + store.audio)
 
     const gx = store.mobile ? 0.5 : keys(s, [[0, 0.74], [1, 0.84], [2, 0.5], [2.8, 0.76], [3.9, 0.76], [4.6, 0.5]])
     const gy = store.mobile ? 0.72 : keys(s, [[0, 0.5], [1, 0.62], [2, 0.4], [2.8, 0.52], [4.6, 0.3]])
-    u.uGlow.value.set(gx + store.smx * 0.015, gy - store.smy * 0.015)
+    u.uGlow.value.set(home ? gx + store.smx * 0.015 : 0.5, home ? gy - store.smy * 0.015 : 0.45)
   })
 
   return (

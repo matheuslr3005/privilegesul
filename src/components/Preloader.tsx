@@ -1,3 +1,5 @@
+'use client'
+
 import { useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
@@ -103,10 +105,10 @@ export function Preloader({ onDone }: Props) {
           .to(store, { flash: 0.85, duration: 0.2, ease: 'power2.out' }, 4.6)
           .to(store, { flash: 0, duration: 0.7, ease: 'power2.in' }, 4.8)
           .add(handoff, 4.55)
-        if (import.meta.env.DEV) (window as unknown as { __cine: gsap.core.Timeline }).__cine = tl
+        if (process.env.NODE_ENV !== 'production') (window as unknown as { __cine: gsap.core.Timeline }).__cine = tl
         tl.timeScale(seen ? 1.8 : 1)
         // dev only: open with #cine to scrub the opening manually (window.__cine.time(t))
-        if (!(import.meta.env.DEV && location.hash === '#cine')) tl.play()
+        if (!(process.env.NODE_ENV !== 'production' && location.hash === '#cine')) tl.play()
         return tl
       }
 

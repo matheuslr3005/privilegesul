@@ -1,3 +1,5 @@
+'use client'
+
 import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -37,7 +39,7 @@ export function Manifesto() {
 
   return (
     <section className="manifesto" data-scene ref={root}>
-      <p className="eyebrow fade">O Privilège</p>
+      <p className="eyebrow fade">Onde as energias se encontram</p>
       <p className="manifesto__text">
         Na Estrada do Mar, em Xangri-lá, pessoas, música e estilo se <b>encontram</b>. Uma noite de cada vez, a <b>magia</b> acontece.
       </p>

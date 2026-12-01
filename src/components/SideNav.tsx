@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useState } from 'react'
 import gsap from 'gsap'
 import { store } from '../lib/store'
@@ -9,10 +11,11 @@ const TICKS = [
   ['#agenda', 'Agenda'],
   ['#casa', 'A casa'],
   ['#ingressos', 'Ingressos'],
+  ['#aniversarios', 'Aniversários'],
   ['#lista', 'Lista'],
   ['#local', 'Local'],
 ]
-const MAP = [0, 0, 1, 2, 3, 4, 5]
+const MAP = [0, 0, 1, 2, 3, 4, 5, 6]
 
 /** Thin vertical progress ticks on the left edge (desktop only). */
 export function SideNav() {

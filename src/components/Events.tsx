@@ -1,13 +1,18 @@
+'use client'
+
 import { useRef, useState } from 'react'
+import Link from 'next/link'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { EVENTS, SEASON, VENUE, type EventItem } from '../data/events'
 import { Emblem } from './Logo'
+import { store } from '../lib/store'
+import { FEATURES } from '../lib/features'
 
 gsap.registerPlugin(ScrollTrigger)
 
-function Card({ ev, i }: { ev: EventItem; i: number }) {
+export function EventCardLink({ ev, i }: { ev: EventItem; i: number }) {
   const ref = useRef<HTMLAnchorElement>(null)
   const move = (e: React.PointerEvent) => {
     const el = ref.current!
@@ -24,9 +29,9 @@ function Card({ ev, i }: { ev: EventItem; i: number }) {
     ref.current!.style.setProperty('--ry', '0deg')
   }
   return (
-    <a
+    <Link
       ref={ref}
-      href={ev.ticketUrl}
+      href={`/agenda/${ev.slug}`}
       className="ev"
       style={{ ['--c1' as string]: ev.c1, ['--c2' as string]: ev.c2, ['--on' as string]: ev.on }}
       onPointerMove={move}
@@ -61,7 +66,7 @@ function Card({ ev, i }: { ev: EventItem; i: number }) {
         </div>
         <div className="ev__glare" />
       </div>
-    </a>
+    </Link>
   )
 }
 
@@ -109,6 +114,22 @@ export function Events() {
         ease: 'expo.out',
         scrollTrigger: { trigger: '.agenda__scroll', start: 'top 85%' },
       })
+
+      // contained "light": one thin pink sweep when the agenda (the dance floor) comes in. No flicker, no strobe.
+      if (FEATURES.light && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        ScrollTrigger.create({
+          trigger: root.current,
+          start: 'top 65%',
+          once: true,
+          onEnter: () => {
+            gsap
+              .timeline()
+              .fromTo(store, { streakX: -0.25 }, { streakX: 1.25, duration: 1.8, ease: 'power2.inOut' }, 0)
+              .to(store, { streak: 1, duration: 0.5, ease: 'power2.out' }, 0)
+              .to(store, { streak: 0, duration: 0.9, ease: 'power2.in' }, 1)
+          },
+        })
+      }
 
       // arrow keys while the section is on screen
       let visible = false
@@ -193,7 +214,7 @@ export function Events() {
        
       >
         {EVENTS.map((ev, i) => (
-          <Card key={ev.id} ev={ev} i={i} />
+          <EventCardLink key={ev.id} ev={ev} i={i} />
         ))}
         <a className="ev ev--all" href="https://www.instagram.com/privilegesul/" target="_blank" rel="noreferrer" data-cursor="card" data-cursor-label="Abrir">
           <div className="ev__in">

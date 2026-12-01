@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Environment, Lightformer, PerformanceMonitor } from '@react-three/drei'
@@ -5,6 +7,7 @@ import { Bloom, EffectComposer, Noise, Vignette } from '@react-three/postprocess
 import { BlendFunction } from 'postprocessing'
 import { useState } from 'react'
 import { store } from '../lib/store'
+import { tickAudio } from '../lib/audio'
 import { Background } from './Background'
 import { Emblem } from './Emblem'
 import { Energy } from './Energy'
@@ -15,7 +18,7 @@ function Studio() {
     <Environment resolution={256} frames={1} background={false}>
       <Lightformer form="rect" intensity={6} position={[-4, 5, 3]} rotation-x={Math.PI / 2.4} scale={[10, 4, 1]} color="#dfe8ff" />
       <Lightformer form="rect" intensity={3.4} position={[6, 1, 3]} rotation-y={-Math.PI / 2.2} scale={[6, 5, 1]} color="#fff4e6" />
-      <Lightformer form="rect" intensity={2.2} position={[-7, -1, -2]} rotation-y={Math.PI / 2} scale={[6, 4, 1]} color="#e8088a" />
+      <Lightformer form="rect" intensity={2.2} position={[-7, -1, -2]} rotation-y={Math.PI / 2} scale={[6, 4, 1]} color="#e5017e" />
       <Lightformer form="ring" intensity={1.2} position={[0, 0, -8]} scale={6} color="#ffffff" />
     </Environment>
   )
@@ -23,6 +26,7 @@ function Studio() {
 
 function Rig() {
   useFrame((state, dt) => {
+    tickAudio()
     store.smx += (store.mx - store.smx) * Math.min(1, dt * 3)
     store.smy += (store.my - store.smy) * Math.min(1, dt * 3)
     const cam = state.camera
@@ -38,7 +42,7 @@ function Post() {
   const bloom = useRef<any>(null)
   useFrame(() => {
     // light bursts during the opening
-    if (bloom.current) bloom.current.intensity = 0.7 + store.flash * 3.2
+    if (bloom.current) bloom.current.intensity = 0.7 + store.flash * 3.2 + (store.reduced ? 0 : store.kick * 0.45 + store.audio * 0.35)
   })
   return (
     <EffectComposer multisampling={0} enableNormalPass={false}>

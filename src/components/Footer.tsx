@@ -1,12 +1,14 @@
+'use client'
+
 import { useRef } from 'react'
+import Link from 'next/link'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { Emblem } from './Logo'
+import { SITE } from '../data/events'
 
 gsap.registerPlugin(ScrollTrigger)
-
-const MAPS = 'https://www.google.com/maps/search/?api=1&query=Privil%C3%A8ge+Xangri-l%C3%A1+RS'
 
 export function Footer() {
   const root = useRef<HTMLElement>(null)
@@ -39,27 +41,34 @@ export function Footer() {
       <div className="foot__cols">
         <div className="fade">
           <p className="eyebrow">Ingressos</p>
-          <a href="#ingressos" data-cursor="hover">Garantir ingresso</a>
-          <a href="#agenda" data-cursor="hover">Agenda</a>
+          <Link href="/agenda" data-cursor="hover">Agenda completa</Link>
+          <Link href="/aniversarios" data-cursor="hover">Aniversários</Link>
         </div>
         <div className="fade">
           <p className="eyebrow">Localização</p>
-          <p>Estrada do Mar (RS 389)<br />Xangri-lá — RS</p>
-          <a href={MAPS} target="_blank" rel="noreferrer" data-cursor="hover">Abrir no mapa ↗</a>
+          <p>
+            Estrada do Mar (RS 389)
+            <br />
+            Xangri-lá — RS
+          </p>
+          <a href={SITE.maps} target="_blank" rel="noreferrer" data-cursor="hover">Abrir no mapa ↗</a>
         </div>
         <div className="fade">
           <p className="eyebrow">Siga</p>
-          <a href="https://www.instagram.com/privilegesul/" target="_blank" rel="noreferrer" data-cursor="hover">@privilegesul ↗</a>
-          <a href="https://www.instagram.com/privilegebrasil/" target="_blank" rel="noreferrer" data-cursor="hover">@privilegebrasil ↗</a>
+          <a href={SITE.instagram} target="_blank" rel="noreferrer" data-cursor="hover">@privilegesul ↗</a>
+          <a href={SITE.instagramGroup} target="_blank" rel="noreferrer" data-cursor="hover">@privilegebrasil ↗</a>
         </div>
       </div>
 
       <div className="foot__word" aria-label="Privilège">
         PRIVILÈGE
       </div>
+      <p className="foot__tag">Te vejo na pista.</p>
 
       <div className="foot__legal">
-        <span>© {new Date().getFullYear()} Privilège Xangri-lá</span>
+        <span suppressHydrationWarning>
+          © {new Date().getFullYear()} {SITE.name} · {SITE.group}
+        </span>
         <span>Classificação 18 anos · Beba com moderação</span>
       </div>
     </footer>

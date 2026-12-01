@@ -1,4 +1,7 @@
+'use client'
+
 import { useRef, useState } from 'react'
+import { track } from '../lib/analytics'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -29,6 +32,7 @@ export function Newsletter() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
+    track('sign_up', 'CompleteRegistration', { method: 'lista' })
     setSent(true)
   }
 

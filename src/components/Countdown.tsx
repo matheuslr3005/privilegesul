@@ -1,16 +1,22 @@
+'use client'
+
 import { useEffect, useState } from 'react'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
 export const useCountdown = (iso: string) => {
-  const [left, setLeft] = useState(() => new Date(iso).getTime() - Date.now())
+  // starts empty so server HTML and first client render are identical; fills in after mount
+  const [left, setLeft] = useState<number | null>(null)
   useEffect(() => {
-    const id = window.setInterval(() => setLeft(new Date(iso).getTime() - Date.now()), 1000)
+    const tick = () => setLeft(new Date(iso).getTime() - Date.now())
+    tick()
+    const id = window.setInterval(tick, 1000)
     return () => window.clearInterval(id)
   }, [iso])
-  const t = Math.max(0, left)
+  const t = Math.max(0, left ?? 0)
   return {
-    over: left <= 0,
+    ready: left !== null,
+    over: left !== null && left <= 0,
     d: pad(Math.floor(t / 86400000)),
     h: pad(Math.floor((t / 3600000) % 24)),
     m: pad(Math.floor((t / 60000) % 60)),

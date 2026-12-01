@@ -1,5 +1,8 @@
 node_modules
 dist
+.next
+next-env.d.ts
+*.tsbuildinfo
 .vercel
 *.log
 .DS_Store

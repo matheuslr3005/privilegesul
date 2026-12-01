@@ -1,3 +1,5 @@
+'use client'
+
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { AdditiveBlending, BufferAttribute, BufferGeometry, Points, ShaderMaterial } from 'three'
@@ -19,8 +21,8 @@ const vert = /* glsl */ `
     gl_Position = projectionMatrix * mv;
     gl_PointSize = uSize * uPixel * (0.45 + aRand.x) * (1.0 - t * 0.35) * (9.0 / -mv.z);
     vA = smoothstep(0.0, 0.12, t) * (1.0 - smoothstep(0.78, 1.0, t));
-    vec3 blue = vec3(0.23, 0.38, 0.95);
-    vec3 pink = vec3(0.95, 0.12, 0.6);
+    vec3 blue = vec3(1.0, 0.62, 0.22); // amber: the sunset half of the convergence
+    vec3 pink = vec3(0.9, 0.02, 0.49);
     vec3 col = aRand.w > 0.5 ? pink : blue;
     vC = mix(col, vec3(1.0), smoothstep(0.55, 1.0, t) * 0.7);
   }

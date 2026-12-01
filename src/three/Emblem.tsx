@@ -1,3 +1,5 @@
+'use client'
+
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Line } from '@react-three/drei'
@@ -43,13 +45,13 @@ const makeFace = () => {
     g.beginPath()
     g.arc(S / 2, S / 2, r, 0, TAU)
     const accent = i % 5 === 0
-    g.strokeStyle = accent ? 'rgba(232,8,138,0.55)' : 'rgba(25,38,110,0.12)'
+    g.strokeStyle = accent ? 'rgba(229,1,126,0.55)' : 'rgba(25,38,110,0.12)'
     g.lineWidth = accent ? 2.4 : 1.2
     g.stroke()
   }
   const glow = g.createRadialGradient(S * 0.5, S * 1.02, 10, S * 0.5, S * 1.02, S * 0.6)
-  glow.addColorStop(0, 'rgba(232,8,138,0.32)')
-  glow.addColorStop(1, 'rgba(232,8,138,0)')
+  glow.addColorStop(0, 'rgba(229,1,126,0.32)')
+  glow.addColorStop(1, 'rgba(229,1,126,0)')
   g.fillStyle = glow
   g.fillRect(0, 0, S, S)
   for (let i = 0; i < 9000; i++) {
@@ -156,6 +158,10 @@ export function Emblem() {
     const g = root.current
     const intro = easeOutBack(Math.min(1, store.intro))
     const m = store.mobile
+    if (store.page !== 'home' && !store.cine) {
+      g.visible = false
+      return
+    }
 
     // ---- cinematic opening: assemble at the centre, then fly through the oval
     if (store.cine) {
@@ -209,7 +215,7 @@ export function Emblem() {
   })
 
   const chrome = { color: '#ffffff', metalness: 0.9, roughness: 0.2, envMapIntensity: 3.2 } as const
-  const pinkGloss = { color: '#e8088a', emissive: '#e8088a', emissiveIntensity: 0.35, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08 } as const
+  const pinkGloss = { color: '#e5017e', emissive: '#e5017e', emissiveIntensity: 0.35, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08 } as const
 
   return (
     <group ref={root}>

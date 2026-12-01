@@ -27,6 +27,16 @@ export const store = {
   vh: 1,
   mobile: false,
   reduced: false,
+  // --- sound (optional, off by default)
+  soundOn: false,
+  kick: 0, // 1 on every kick, decays
+  audio: 0, // smoothed bass energy 0..1
+  // --- route context for the shared WebGL stage
+  page: 'home' as 'home' | 'event' | 'plain',
+  accent: '#e5017e', // ambient colour of the current event page
+  // --- thin light sweep over the agenda
+  streak: 0,
+  streakX: -0.3,
 }
 
 type Sec = { top: number; h: number }

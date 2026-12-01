@@ -1,24 +1,26 @@
+'use client'
+
 import { useRef } from 'react'
+import Link from 'next/link'
 import gsap from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import { useGSAP } from '@gsap/react'
 import { useCountdown } from './Countdown'
 import { Magnetic } from './Magnetic'
-import { NEXT, NEXT_EVENT_ISO, SEASON } from '../data/events'
+import { useStarted } from './Shell'
+import { SEASON, SITE } from '../data/events'
+import { useNextEvent } from '../lib/hooks'
 import { store } from '../lib/store'
 import { lenis } from '../lib/useSmoothScroll'
 
 gsap.registerPlugin(SplitText)
 
-const goto = (e: React.MouseEvent, href: string) => {
-  e.preventDefault()
-  lenis?.scrollTo(href, { duration: 1.8, easing: (t) => 1 - Math.pow(1 - t, 4) })
-}
-
-export function Hero({ started }: { started: boolean }) {
+export function Hero() {
+  const started = useStarted()
   const root = useRef<HTMLElement>(null)
   const split = useRef<SplitText | null>(null)
-  const c = useCountdown(NEXT_EVENT_ISO)
+  const next = useNextEvent()
+  const c = useCountdown(next.iso)
 
   useGSAP(
     () => {
@@ -55,31 +57,41 @@ export function Hero({ started }: { started: boolean }) {
         </p>
 
         <h1 className="hero__title">
-          <span className="ln">Onde as</span>
-          <span className="ln pink">Energias</span>
-          <span className="ln">se encontram</span>
+          <span className="ln">O melhor</span>
+          <span className="ln">
+            <span className="pink">verão</span> das
+          </span>
+          <span className="ln">nossas vidas.</span>
         </h1>
 
-        <p className="hero__lead fade">E a magia acontece.</p>
+        <p className="hero__lead fade">{SITE.tagline2}.</p>
 
         <div className="hero__cta fade">
-          <Magnetic className="btn btn--solid" href="#ingressos" onClick={(e: React.MouseEvent) => goto(e, '#ingressos')} strength={0.2}>
+          <Magnetic className="btn btn--solid" href={`/agenda/${next.slug}`} as={Link} strength={0.2}>
             Garantir ingresso <i>→</i>
           </Magnetic>
-          <Magnetic className="btn btn--line" href="#agenda" onClick={(e: React.MouseEvent) => goto(e, '#agenda')} strength={0.2}>
+          <Magnetic
+            className="btn btn--line"
+            href="/#agenda"
+            onClick={(e: React.MouseEvent) => {
+              e.preventDefault()
+              lenis?.scrollTo('#agenda', { duration: 1.8, easing: (t) => 1 - Math.pow(1 - t, 4) })
+            }}
+            strength={0.2}
+          >
             Ver agenda
           </Magnetic>
         </div>
       </div>
 
       <div className="hero__foot fade">
-        <a className="hero__next" href="#ingressos" onClick={(e) => goto(e, '#ingressos')} data-cursor="hover">
+        <Link className="hero__next" href={`/agenda/${next.slug}`} data-cursor="hover">
           <span className="eyebrow">Próxima noite</span>
           <span className="hero__next-t">
-            {NEXT.title} <i>·</i> {NEXT.day} {NEXT.month} · {NEXT.time}
+            {next.title} <i>·</i> {next.day} {next.month} · {next.time}
           </span>
-          <span className="hero__next-c">{c.over ? 'Em cartaz' : `${c.d} dias ${c.h}h ${c.m}min`}</span>
-        </a>
+          <span className="hero__next-c">{!c.ready ? ' ' : c.over ? 'Em cartaz' : `${c.d} dias ${c.h}h ${c.m}min`}</span>
+        </Link>
         <span className="hero__scroll">
           <span className="eyebrow">Role</span>
           <b aria-hidden>

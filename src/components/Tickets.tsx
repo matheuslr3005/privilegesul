@@ -1,3 +1,5 @@
+'use client'
+
 import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -5,12 +7,15 @@ import { SplitText } from 'gsap/SplitText'
 import { useGSAP } from '@gsap/react'
 import { Countdown } from './Countdown'
 import { Magnetic } from './Magnetic'
-import { NEXT, NEXT_EVENT_ISO, SEASON } from '../data/events'
+import Link from 'next/link'
+import { SEASON } from '../data/events'
+import { useNextEvent } from '../lib/hooks'
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
 export function Tickets() {
   const root = useRef<HTMLElement>(null)
+  const NEXT = useNextEvent()
 
   useGSAP(
     () => {
@@ -48,12 +53,12 @@ export function Tickets() {
           <p className="eyebrow">Começa em · {SEASON}</p>
           <p className="tix__name">{NEXT.title}</p>
           <p className="tix__when">
-            {NEXT.weekday}, {NEXT.day} de dezembro · {NEXT.time}
+            {NEXT.weekday}, {NEXT.day} de {NEXT.monthLong} · {NEXT.time}
           </p>
-          <Countdown iso={NEXT_EVENT_ISO} big />
+          <Countdown iso={NEXT.iso} big />
         </div>
 
-        <Magnetic className="btn btn--solid tix__btn fade" href="#ingressos" strength={0.25}>
+        <Magnetic className="btn btn--solid tix__btn fade" href={`/agenda/${NEXT.slug}`} as={Link} strength={0.25}>
           Garantir ingresso <i>→</i>
         </Magnetic>
       </div>

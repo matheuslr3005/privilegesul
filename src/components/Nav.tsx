@@ -1,21 +1,35 @@
+'use client'
+
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { usePathname, useRouter } from 'next/navigation'
 import { Emblem, Wordmark } from './Logo'
 import { Magnetic } from './Magnetic'
 import { lenis } from '../lib/useSmoothScroll'
-import { NEXT } from '../data/events'
+import { toggleAudio } from '../lib/audio'
+import { store } from '../lib/store'
+import { FEATURES } from '../lib/features'
+import { useNextEvent } from '../lib/hooks'
+import { track } from '../lib/analytics'
 
 const LINKS = [
-  ['Agenda', '#agenda'],
-  ['A casa', '#casa'],
-  ['Ingressos', '#ingressos'],
-  ['Lista', '#lista'],
-  ['Localização', '#local'],
+  ['Agenda', '/#agenda'],
+  ['A casa', '/#casa'],
+  ['Ingressos', '/#ingressos'],
+  ['Aniversários', '/aniversarios'],
+  ['Lista', '/#lista'],
+  ['Localização', '/#local'],
 ]
 
-/** Minimal bar: round menu button, centered mark, ticket pill. Full-screen menu holds the links. */
+/** Minimal bar: round menu button, centered mark, sound toggle + ticket pill. Full-screen menu holds the links. */
 export function Nav() {
   const [open, setOpen] = useState(false)
+  const [sound, setSound] = useState(false)
+  const pathname = usePathname()
+  const router = useRouter()
+  const next = useNextEvent()
 
+  useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
     if (!open) return
     lenis?.stop()
@@ -28,9 +42,30 @@ export function Nav() {
   }, [open])
 
   const go = (e: React.MouseEvent, href: string) => {
-    e.preventDefault()
-    setOpen(false)
-    window.setTimeout(() => lenis?.scrollTo(href, { duration: 1.8, easing: (t) => 1 - Math.pow(1 - t, 4) }), open ? 350 : 0)
+    const [path, hash] = href.split('#')
+    const target = path || '/'
+    if (target === pathname && hash) {
+      e.preventDefault()
+      setOpen(false)
+      window.setTimeout(() => lenis?.scrollTo(`#${hash}`, { duration: 1.8, easing: (t) => 1 - Math.pow(1 - t, 4) }), open ? 350 : 0)
+    } else if (target === pathname && !hash) {
+      e.preventDefault()
+      setOpen(false)
+      lenis?.scrollTo(0, { duration: 1.4 })
+    } else {
+      setOpen(false) // let <Link> navigate
+      if (hash) {
+        e.preventDefault()
+        router.push(href)
+        window.setTimeout(() => lenis?.scrollTo(`#${hash}`, { duration: 1.6 }), 900)
+      }
+    }
+  }
+
+  const onSound = async () => {
+    await toggleAudio()
+    setSound(store.soundOn)
+    track('select_content', null, { content_type: 'sound', item_id: store.soundOn ? 'on' : 'off' })
   }
 
   return (
@@ -41,33 +76,45 @@ export function Nav() {
           <span />
         </button>
 
-        <a href="#top" className="nav__brand" onClick={(e) => go(e, '#top')} aria-label="Privilège — início">
+        <Link href="/" className="nav__brand" onClick={(e) => go(e, '/')} aria-label="Privilège Sul — início">
           <Emblem className="nav__emblem" />
           <Wordmark />
-        </a>
+        </Link>
 
-        <Magnetic className="btn btn--line nav__cta" href="#ingressos" onClick={(e: React.MouseEvent) => go(e, '#ingressos')} strength={0.2}>
-          Garantir ingresso
-        </Magnetic>
+        <div className="nav__right">
+          {FEATURES.sound && (
+            <button className={`round sound ${sound ? 'is-on' : ''}`} onClick={onSound} aria-pressed={sound} aria-label={sound ? 'Desligar som' : 'Ligar som'} data-cursor="hover">
+              <i className="eq" aria-hidden>
+                <b />
+                <b />
+                <b />
+                <b />
+              </i>
+            </button>
+          )}
+          <Magnetic className="btn btn--line nav__cta" href={`/agenda/${next.slug}`} onClick={(e: React.MouseEvent) => go(e, `/agenda/${next.slug}`)} strength={0.2}>
+            Garantir ingresso
+          </Magnetic>
+        </div>
       </header>
 
       <div className={`menu ${open ? 'is-open' : ''}`} aria-hidden={!open}>
         <nav className="menu__links" aria-label="Principal">
           {LINKS.map(([label, href], i) => (
-            <a key={href} href={href} onClick={(e) => go(e, href)} data-cursor="hover" style={{ ['--i' as string]: i }}>
+            <Link key={href} href={href} onClick={(e) => go(e, href)} data-cursor="hover" style={{ ['--i' as string]: i }} tabIndex={open ? 0 : -1}>
               <small>{String(i + 1).padStart(2, '0')}</small>
               <span>{label}</span>
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="menu__side">
           <div>
             <p className="eyebrow">Próxima noite</p>
             <p className="menu__ev">
-              {NEXT.title} · {NEXT.day} {NEXT.month}
+              {next.title} · {next.day} {next.month}
             </p>
             <p className="menu__muted">
-              {NEXT.weekday}, {NEXT.time}
+              {next.weekday}, {next.time}
             </p>
           </div>
           <div>
