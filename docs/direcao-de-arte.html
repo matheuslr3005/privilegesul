@@ -1,0 +1,694 @@
+<title>Privilège Direção de Arte</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800;900&family=Manrope:wght@300;400;500;700;800&family=Unbounded:wght@200;300&display=swap" rel="stylesheet">
+<style>
+  /* Layout concept: a working art-direction file for a night club. Dark ground, brand magenta as the single loud voice,
+     sunset coral/amber and electric violet only where the story needs them. Condensed poster type for headings. */
+  :root {
+    --bg: #05070f;
+    --bg2: #0b0f1d;
+    --bg3: #121830;
+    --ink: #f4efe9;
+    --mute: rgba(244, 239, 233, 0.62);
+    --line: rgba(244, 239, 233, 0.14);
+    --brand: #e5017e;
+    --brand-t: #ff3aa6;
+    --coral: #ff6b4a;
+    --amber: #ffb547;
+    --violet: #6c4dff;
+    --electric: #2f5bff;
+    --ok: #2fd08a;
+    --warn: #ffb547;
+    --stop: #ff5a5f;
+    --cond: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+    --sans: 'Manrope', system-ui, sans-serif;
+    --wide: 'Unbounded', system-ui, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    padding-block: 0 80px;
+    overflow-x: clip;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3, h4, p, ul, ol { margin: 0; }
+  a { color: inherit; }
+  code, .mono { font-family: var(--mono); font-size: 0.86em; }
+  .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.26em; text-transform: uppercase; color: var(--mute); }
+  .pink { color: var(--brand-t); }
+  .h-xl { font-family: var(--cond); font-weight: 900; text-transform: uppercase; line-height: 0.86; font-size: clamp(3.4rem, 11vw, 9rem); text-wrap: balance; }
+  .h-lg { font-family: var(--cond); font-weight: 900; text-transform: uppercase; line-height: 0.92; font-size: clamp(2.4rem, 5.4vw, 4.4rem); text-wrap: balance; }
+  .h-md { font-family: var(--cond); font-weight: 800; text-transform: uppercase; line-height: 1; font-size: clamp(1.5rem, 2.6vw, 2rem); }
+  .lead { font-size: clamp(1.02rem, 1.5vw, 1.2rem); color: var(--mute); max-width: 62ch; }
+  .tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+  .tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 10px var(--brand); }
+  .tag.ok i { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+  .tag.warn i { background: var(--warn); box-shadow: 0 0 10px var(--warn); }
+  .tag.stop i { background: var(--stop); box-shadow: 0 0 10px var(--stop); }
+
+  /* top */
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
+  .toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(5, 7, 15, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .toc .wrap { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+  .toc a { flex: none; text-decoration: none; padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--mute); transition: color .3s, border-color .3s, background .3s; }
+  .toc a:hover { color: var(--ink); border-color: var(--brand); background: rgba(229, 1, 126, 0.12); }
+  .hero { padding-block: clamp(48px, 9vw, 110px) 40px; display: grid; gap: 26px; }
+  .hero .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .glow { position: relative; isolation: isolate; }
+  .glow::before { content: ""; position: absolute; inset: -20% 0 auto auto; width: 60%; aspect-ratio: 1; background: radial-gradient(circle, rgba(229, 1, 126, 0.28), transparent 65%); z-index: -1; filter: blur(10px); }
+
+  section { padding-block: clamp(46px, 7vw, 92px); border-top: 1px solid var(--line); }
+  .sec-head { display: grid; gap: 14px; margin-bottom: 36px; }
+  .sec-n { font-family: var(--cond); font-weight: 800; font-size: 1.1rem; color: var(--brand-t); letter-spacing: 0.1em; }
+  .grid { display: grid; gap: 16px; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .box { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 20px; min-width: 0; }
+  .box.flat { background: transparent; }
+  .box h3 { margin-bottom: 8px; }
+  .box p + p { margin-top: 8px; }
+  .muted { color: var(--mute); }
+  .small { font-size: 13px; }
+  ul.dots { padding-left: 0; list-style: none; display: grid; gap: 6px; }
+  ul.dots li { padding-left: 16px; position: relative; }
+  ul.dots li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
+  ul.dots.no li::before { background: var(--stop); }
+  ul.dots.yes li::before { background: var(--ok); }
+
+  /* decisions */
+  .decide { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .decide .box { border-left: 3px solid var(--brand); }
+  .decide b { display: block; font-family: var(--cond); font-size: 1.35rem; text-transform: uppercase; line-height: 1.05; margin-bottom: 6px; }
+
+  /* refs */
+  .ref { display: grid; gap: 12px; align-content: start; }
+  .ref header { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+  .ref h3 { font-family: var(--cond); font-weight: 900; text-transform: uppercase; font-size: 1.9rem; line-height: 1; }
+  .ref .seen { font-size: 12.5px; color: var(--mute); border-left: 2px solid var(--line); padding-left: 10px; }
+  .ref h4 { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 800; margin-bottom: 6px; }
+  .ref h4.y { color: var(--ok); } .ref h4.n { color: var(--stop); }
+
+  /* routes */
+  .route { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg2); }
+  .route + .route { margin-top: 20px; }
+  .route-body { padding: 22px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+  .route-mock { min-height: 340px; position: relative; overflow: hidden; }
+  @media (min-width: 900px) { .route { grid-template-columns: 1.05fr 1fr; } .route.flip .route-mock { order: 2; } }
+  .route .rn { font-family: var(--cond); font-weight: 900; font-size: clamp(2rem, 4vw, 3rem); line-height: .95; text-transform: uppercase; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sw { display: grid; gap: 4px; font-size: 10.5px; color: var(--mute); width: 74px; }
+  .sw i { display: block; height: 38px; border-radius: 6px; border: 1px solid rgba(255,255,255,.12); }
+  .kv { display: grid; grid-template-columns: 110px 1fr; gap: 6px 14px; font-size: 13.5px; }
+  .kv dt { color: var(--mute); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; padding-top: 3px; }
+  .kv dd { margin: 0; }
+  .mock-label { position: absolute; left: 14px; bottom: 12px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; opacity: .7; z-index: 3; }
+
+  .m1 { background: linear-gradient(180deg, #ffb547 0%, #ff6b4a 26%, #e5017e 52%, #35104f 76%, #05070f 100%); display: grid; align-content: end; padding: 26px; }
+  .m1 .sun { position: absolute; width: 42%; aspect-ratio: 1; border-radius: 50%; right: 12%; top: 12%; background: radial-gradient(circle at 50% 50%, #fff6d8 0%, #ffd27a 40%, rgba(255,181,71,0) 70%); filter: blur(1px); }
+  .m1 .hz { position: absolute; left: 0; right: 0; top: 56%; height: 1px; background: rgba(255,255,255,.5); }
+  .m1 .t { font-family: var(--cond); font-weight: 900; text-transform: uppercase; font-size: clamp(2.6rem, 8vw, 4.6rem); line-height: .84; position: relative; z-index: 2; }
+  .m2 { background: #05070f; display: grid; place-items: center; }
+  .m2::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, rgba(229,1,126,.5), transparent 55%), radial-gradient(circle at 20% 80%, rgba(47,91,255,.35), transparent 50%); }
+  .m2 .oval { position: relative; width: 56%; aspect-ratio: 1.88; border-radius: 50%; background: radial-gradient(ellipse at 50% 30%, #fff, #dfe4ff 60%, #b7c1ee); box-shadow: 0 0 0 7px #c9d0e6, 0 0 0 9px #e5017e, 0 30px 70px rgba(229,1,126,.5); display: grid; place-items: center; margin-top: -40px; }
+  .m2 .oval b { font-family: var(--cond); font-weight: 900; color: var(--brand); font-size: 5.4rem; line-height: 1; }
+  .m2 .dots { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,.7) 1px, transparent 1.6px); background-size: 26px 26px; mask-image: radial-gradient(circle at 50% 45%, transparent 22%, #000 70%); opacity: .55; }
+  .m2 .t { position: absolute; bottom: 36px; left: 0; right: 0; text-align: center; font-family: var(--wide); font-weight: 200; letter-spacing: .5em; font-size: 11px; }
+  .m3 { background: #0a0a14; display: grid; gap: 4px; padding: 14px; align-content: center; }
+  .m3 .row { display: flex; justify-content: space-between; align-items: center; padding: 0 16px; height: 38px; border-radius: 6px; font-family: var(--cond); font-weight: 900; text-transform: uppercase; font-size: 1.5rem; line-height: 1; }
+  .m3 .row small { font-family: var(--sans); font-size: 10px; letter-spacing: .14em; font-weight: 800; }
+  .m3 h4 { font-family: var(--cond); font-weight: 900; font-size: 1.5rem; color: var(--brand-t); text-transform: uppercase; margin-bottom: 4px; padding-left: 4px; }
+
+  /* tables */
+  .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 13px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); background: var(--bg2); position: sticky; top: 0; font-weight: 800; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 700; }
+  td code { color: var(--brand-t); }
+
+  /* flow + sitemap */
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+  .step { flex: 1 1 170px; background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 6px; align-content: start; position: relative; min-width: 0; }
+  .step b { font-family: var(--cond); font-size: 1.25rem; text-transform: uppercase; line-height: 1; }
+  .step small { color: var(--mute); }
+  .step::after { content: "→"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: var(--brand-t); z-index: 2; font-weight: 800; }
+  .step:last-child::after { display: none; }
+  @media (max-width: 760px) { .step::after { display: none; } }
+  .tree { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .tree .n { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .tree .n b { display: block; font-family: var(--cond); text-transform: uppercase; font-size: 1.3rem; line-height: 1; margin-bottom: 8px; }
+  .tree .n.main { border-color: var(--brand); background: rgba(229,1,126,.08); }
+  .tree .n ul { padding: 0; list-style: none; display: grid; gap: 3px; font-size: 13px; color: var(--mute); }
+  .tree .n ul li::before { content: "› "; color: var(--brand-t); }
+
+  /* wireframes */
+  .wfs { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
+  .wf-title { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; gap: 10px; flex-wrap: wrap; }
+  .wf-title b { font-family: var(--cond); text-transform: uppercase; font-size: 1.4rem; line-height: 1; }
+  .dev { border: 1px solid var(--line); background: #090c18; border-radius: 14px; overflow: hidden; }
+  .dev.phone { max-width: 330px; border-radius: 28px; padding: 10px; margin-inline: auto; }
+  .dev .scr { overflow-y: auto; height: 600px; background: #0d1122; border-radius: 18px; position: relative; scrollbar-width: thin; }
+  .dev.desk .scr { height: 560px; border-radius: 0; }
+  .wf { display: grid; gap: 6px; padding: 8px; align-content: start; }
+  .b { border: 1px dashed rgba(244,239,233,.28); border-radius: 6px; background: rgba(244,239,233,.04); display: grid; place-items: center; text-align: center; padding: 8px; font-size: 10.5px; line-height: 1.3; color: rgba(244,239,233,.82); min-width: 0; position: relative; }
+  .b em { font-style: normal; display: block; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-t); font-weight: 800; margin-bottom: 2px; }
+  .b.vid { background: repeating-linear-gradient(135deg, rgba(229,1,126,.16) 0 10px, rgba(229,1,126,.07) 10px 20px); }
+  .b.cta { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .b.ghost { border-style: solid; background: transparent; }
+  .b.nav { height: 34px; grid-auto-flow: column; justify-content: space-between; }
+  .r { display: grid; gap: 6px; } .r2 { grid-template-columns: 1fr 1fr; } .r3 { grid-template-columns: repeat(3, 1fr); } .r4 { grid-template-columns: repeat(4, 1fr); } .r21 { grid-template-columns: 2fr 1fr; } .r12 { grid-template-columns: 1fr 2fr; }
+  .sticky-cta { position: sticky; bottom: 0; padding: 8px; background: linear-gradient(transparent, #0d1122 40%); }
+  .sticky-cta .b { height: 42px; font-size: 11px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--mute); margin-top: 14px; }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border: 1px dashed rgba(244,239,233,.4); border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+  .legend .c::before { background: var(--brand); border-color: var(--brand); } .legend .v::before { background: repeating-linear-gradient(135deg, rgba(229,1,126,.5) 0 4px, rgba(229,1,126,.2) 4px 8px); }
+
+  /* design system */
+  .ds-colors { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+  .col { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--bg2); }
+  .col i { display: block; height: 78px; }
+  .col div { padding: 10px 12px; font-size: 12px; display: grid; gap: 2px; }
+  .col b { font-size: 13px; } .col span { color: var(--mute); }
+  .grad { height: 70px; border-radius: 10px; margin-top: 12px; border: 1px solid var(--line); }
+  .spec { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .spec > div { display: grid; grid-template-columns: minmax(80px, 150px) 1fr; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .spec > div:last-child { border-bottom: 0; }
+  .spec small { color: var(--mute); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; }
+  .sample-xl { font-family: var(--cond); font-weight: 900; text-transform: uppercase; line-height: .84; font-size: clamp(3rem, 9vw, 6.4rem); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 999px; font: 800 12px var(--sans); letter-spacing: .16em; text-transform: uppercase; border: 1px solid transparent; cursor: pointer; text-decoration: none; transition: background .4s var(--ease), color .4s var(--ease), box-shadow .4s, transform .4s var(--ease); color: #fff; background: none; }
+  .btn.p { background: var(--brand); box-shadow: 0 10px 36px -12px rgba(229, 1, 126, .8); }
+  .btn.p:hover, .btn.p.h { background: #fff; color: var(--brand); }
+  .btn.s { border-color: rgba(255,255,255,.5); }
+  .btn.s:hover, .btn.s.h { background: #fff; color: #0a1226; }
+  .btn.g { padding-inline: 4px; border-radius: 0; border-bottom-color: var(--line); }
+  .btn.g:hover, .btn.g.h { border-bottom-color: var(--brand); color: var(--brand-t); }
+  .btn.f, .btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  .btn.d { opacity: .35; pointer-events: none; }
+  .btn.l::after { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .states { display: grid; gap: 14px; }
+  .states .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .states .row small { width: 70px; flex: none; color: var(--mute); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; }
+  .evc { width: min(100%, 250px); aspect-ratio: 4/5.4; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; color: #fff; }
+  .evc .w { font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; border: 1px solid currentColor; padding: 5px 10px; border-radius: 999px; width: fit-content; }
+  .evc .d { font-family: var(--cond); font-weight: 900; font-size: 6.2rem; line-height: .72; letter-spacing: -.02em; }
+  .evc .d small { font-size: 1.6rem; display: inline-block; margin-left: 8px; letter-spacing: 0; }
+  .evc .n { font-family: var(--cond); font-weight: 900; font-size: 2rem; text-transform: uppercase; line-height: .9; }
+  .evc .s { position: absolute; right: 12px; top: 12px; font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; padding: 5px 9px; border-radius: 6px; background: rgba(0,0,0,.45); }
+  .evc.sold .n, .evc.sold .d { opacity: .35; }
+  .evc.soon .d { font-size: 3.2rem; line-height: .9; }
+  .field { display: grid; gap: 6px; }
+  .field label { font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+  .field input, .field select { background: none; color: var(--ink); border: 0; border-bottom: 1px solid var(--line); padding: 10px 0 12px; font: 400 17px var(--sans); border-radius: 0; outline: none; transition: border-color .3s; width: 100%; }
+  .field select option { background: #0b0f1d; }
+  .field input:focus, .field select:focus { border-bottom-color: var(--brand); }
+  .field.err input { border-bottom-color: var(--stop); } .field .m { font-size: 12px; color: var(--stop); }
+  .chip { display: inline-flex; padding: 7px 12px; border-radius: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; background: rgba(255,255,255,.1); }
+  .cd { display: flex; gap: 22px; font-family: var(--cond); }
+  .cd div { display: grid; gap: 2px; } .cd b { font-size: 3.2rem; font-weight: 900; line-height: .85; font-variant-numeric: tabular-nums; } .cd small { font: 800 9.5px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+
+  /* motion */
+  .tokens { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .curve { display: grid; gap: 8px; }
+  .curve svg { width: 100%; height: 90px; background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; }
+  .curve path { fill: none; stroke: var(--brand-t); stroke-width: 2; }
+  .curve .bar { height: 4px; background: var(--line); border-radius: 2px; position: relative; overflow: hidden; }
+  .curve .bar::after { content: ""; position: absolute; left: 0; top: 0; height: 100%; width: 18%; background: var(--brand); border-radius: 2px; animation: run 2.4s infinite; }
+  .curve .bar.q::after { animation-timing-function: cubic-bezier(.25,1,.5,1); } .curve .bar.e::after { animation-timing-function: cubic-bezier(.16,1,.3,1); } .curve .bar.i::after { animation-timing-function: cubic-bezier(.76,0,.24,1); }
+  @keyframes run { 0% { left: 0; } 55%, 100% { left: 82%; } }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .pill.a { background: rgba(47,208,138,.16); color: var(--ok); } .pill.b { background: rgba(255,181,71,.16); color: var(--warn); } .pill.c { background: rgba(255,90,95,.16); color: var(--stop); } .pill.d { background: rgba(108,77,255,.2); color: #b5a6ff; }
+  .codebox { background: #070a14; border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow-x: auto; font-family: var(--mono); font-size: 12px; line-height: 1.6; color: #d8d2cb; white-space: pre; }
+  .codebox .k { color: var(--brand-t); } .codebox .c { color: rgba(244,239,233,.45); }
+  .foot { padding-block: 40px; color: var(--mute); font-size: 13px; }
+
+  @media (prefers-reduced-motion: reduce) { .curve .bar::after, .btn.l::after { animation: none; } }
+</style>
+
+<nav class="toc" aria-label="Seções"><div class="wrap">
+  <a href="#resumo">Resumo</a><a href="#refs">1 Referências</a><a href="#rotas">2 Rotas</a><a href="#mapa">3 Mapa e fluxo</a><a href="#wire">4 Wireframes</a><a href="#ds">5 Design system</a><a href="#motion">6 Motion</a><a href="#proto">7 Protótipo</a><a href="#assets">8 Assets LAX</a><a href="#dados">Conversão e técnico</a><a href="#confirmar">A confirmar</a>
+</div></nav>
+
+<main>
+<div class="wrap">
+
+<header class="hero glow" id="resumo">
+  <div class="meta"><span class="tag"><i></i> Direção de arte v1</span><span class="tag">Privilège Xangri-lá</span><span class="tag">Dez 2026</span></div>
+  <h1 class="h-xl">Onde as<br><span class="pink">energias</span><br>se encontram</h1>
+  <p class="lead">Direção de arte, UX e motion para o site da Privilège. Está na ordem do briefing: leitura das referências, rotas criativas, mapa e fluxo, wireframes, design system, guia de motion, protótipo e lista de assets. No fim estão as decisões que travam o próximo passo.</p>
+</header>
+
+<section style="border-top:0;padding-top:0">
+  <div class="sec-head"><span class="eyebrow">O que descobri antes de desenhar</span><h2 class="h-lg">Quatro achados que mudam o projeto</h2></div>
+  <div class="grid g2">
+    <div class="box"><h3 class="h-md pink">1. A marca é rosa, não azul-noite</h3><p>O site atual (<code>privilegesul.com.br</code>) tem fundo magenta <code>#e5017e</code> com gradiente granulado, símbolo cromado e wordmark em fonte estendida. O avatar do Instagram e os pôsteres da Semana de Réveillon também são rosa. O nosso protótipo está azul-noite com rosa de acento: ficou mais "baladinha de Ibiza" do que "Privilège". Proposta: manter <code>#05070f</code> como chão, mas o rosa vira a cor-alma, e é ele que faz a ponte entre o pôr do sol e a pista.</p></div>
+    <div class="box"><h3 class="h-md pink">2. Todas as referências abrem com muro de popups</h3><p>Abri Ushuaïa, UNVRS, Hï Ibiza e Coachella: os quatro cobrem o hero com modal de inscrição e/ou banner de cookies. É o oposto do "sentir a noite em 5 segundos". Regra nossa: nenhum modal na entrada. Cookies viram uma barra fina no rodapé, e a captura de lead entra por scroll ou por saída, não por interrupção.</p></div>
+    <div class="box"><h3 class="h-md pink">3. Os Pinterest não abriram para mim</h3><p>As três páginas devolvem uma tela vazia sem login e o link curto redireciona para outro domínio. Não vi nenhuma das imagens. Não vou inventar o que elas mostram. Se me enviar os prints, eu ajusto as rotas criativas em cima deles. Até lá, a leitura abaixo vem dos cinco sites que consegui abrir.</p></div>
+    <div class="box"><h3 class="h-md pink">4. Três itens do briefing contradizem o que já vetou</h3><p>Você pediu antes para tirar a faixa horizontal de texto, os canhões de luz estilo discoteca e o som. O briefing novo pede marquee, laser/estrobo e som opcional. Não vou assumir: marquei cada um com <span class="pill b">confirmar</span> e propus uma versão que respeita o veto (marquee só reage ao scroll, nunca roda sozinho; luz fina e de marca, nunca feixe de discoteca; som só sob clique).</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">Decisões que travam o próximo passo</span><h2 class="h-lg">Preciso de você nestas cinco</h2></div>
+  <div class="decide">
+    <div class="box"><b>Rota criativa</b>Recomendo a Hora Dourada como espinha (rota 1), com o sistema de pôster da rota 3 na agenda e o símbolo da rota 2 em loader e transições.</div>
+    <div class="box"><b>Cor-alma</b>Rosa <code>#e5017e</code> como identidade, com coral/âmbar e violeta só como acentos de pôr do sol e de pista. Confirma?</div>
+    <div class="box"><b>Nome no site</b>Sugiro "Privilège Xangri-lá" no site (é o que os pôsteres usam) e "Privilège Sul" só como nome de usuário e domínio.</div>
+    <div class="box"><b>Marquee, luz e som</b>Aceitar as versões contidas descritas no motion, ou manter o veto total?</div>
+    <div class="box"><b>Stack</b>Sair do Vite para Next.js + Sanity. É o que permite página por evento com og:image própria, SEO e cadastro pela equipe.</div>
+  </div>
+</section>
+
+<!-- 1 ============================================================ -->
+<section id="refs">
+  <div class="sec-head"><span class="sec-n">01</span><h2 class="h-lg">Leitura das referências</h2>
+  <p class="lead">Para cada site: o que vi (fato), o que vamos pegar e o que não vamos copiar. Das cinco marcas só vi a primeira tela de Coachella, UNVRS e Hï (cobertas por modal e cookies). O resto vem de ler o que já se sabe delas, e está marcado como tal.</p></div>
+  <div class="grid g2">
+
+    <article class="box ref"><header><h3>Ushuaïa Ibiza</h3><span class="tag ok"><i></i> Visto ao vivo</span></header>
+      <p class="seen">Navegação central em caixa alta pesada (Helvetica Neue Condensed 900), botão de ingresso vermelho à direita, hero em vídeo, cards de vídeo com título longo ("Relive the magic of…"), cards de evento em 4:5, rodapé em três blocos (VIP, eventos, hotel). Abre com modal "Sign up 2027" por cima do hero.</p>
+      <div><h4 class="y">Pegar</h4><ul class="dots yes"><li>Vídeo em primeiro plano e um único verbo de CTA repetido</li><li>Evento como produto: pôster 4:5 com data e botão no mesmo cartão</li><li>Rodapé orientado a ação (reservas, ingressos, localização)</li></ul></div>
+      <div><h4 class="n">Não copiar</h4><ul class="dots no"><li>Modal de entrada cobrindo o hero</li><li>Vermelho e a paleta creme/preto (é identidade deles)</li><li>Menu com cinco links externos misturados</li></ul></div></article>
+
+    <article class="box ref"><header><h3>UNVRS / Hï Ibiza</h3><span class="tag warn"><i></i> 1ª tela + conhecimento geral</span></header>
+      <p class="seen">UNVRS: fundo <code>#212121</code>, Suisse Intl 600 em caixa alta com H1 de 172px, UI em mono, relógio e fuso de Ibiza no rodapé. Hï: Neue Haas Grotesk Display 700 uppercase 90px, cartão "Season 2027" com foto de pista. Os dois abrem com modal de inscrição + cookies.</p>
+      <div><h4 class="y">Pegar</h4><ul class="dots yes"><li>Escala tipográfica absurda: título que ocupa a largura</li><li>Detalhes de "mundo próprio": relógio, status, microtexto em mono</li><li>Pré-venda por inscrição ("S27 Access") como lead de alto valor</li></ul></div>
+      <div><h4 class="n">Não copiar</h4><ul class="dots no"><li>O tom "hiperclube" futurista, que não é a Privilège</li><li>Preto chapado sem a luz do litoral</li><li>Fonte neutra sem calor: a gente tem rosa e pôr do sol</li></ul></div></article>
+
+    <article class="box ref"><header><h3>Coachella</h3><span class="tag warn"><i></i> 1ª tela + conhecimento geral</span></header>
+      <p class="seen">Identidade por edição: fonte própria ("Perfectly Nineties" em verde-floresta), ilustração de cacto, line-up como pôster em condensada comprimida, botões escuros. Abre com banner e Privacy Center por cima.</p>
+      <div><h4 class="y">Pegar</h4><ul class="dots yes"><li>Line-up como peça gráfica, tipografia que vira cartaz</li><li>Identidade que muda por temporada: "Verão 2027" com sua própria cor</li><li>Estados claros de venda (disponível, revenda, esgotado)</li></ul></div>
+      <div><h4 class="n">Não copiar</h4><ul class="dots no"><li>Tipos de ingresso e camping: a Privilège não é festival</li><li>Fundo claro e tom orgânico, que combina com deserto e não com praia à noite</li><li>Tamanhos de nome que sugerem hierarquia de cachê</li></ul></div></article>
+
+    <article class="box ref"><header><h3>Tomorrowland</h3><span class="tag ok"><i></i> Visto ao vivo</span></header>
+      <p class="seen">Hero em vídeo de gente real dançando, centralizado, com título simples, datas em caixa alta espaçada, um CTA em vinho e nav fina com ícone de menu em círculo. Aviso de pré-registro como o evento da vez.</p>
+      <div><h4 class="y">Pegar</h4><ul class="dots yes"><li>Gente real e luz natural no hero, não banco de imagem</li><li>Uma informação urgente, uma ação (pré-registro) no topo</li><li>Menu em botão redondo, nav com sublinhado simples</li></ul></div>
+      <div><h4 class="n">Não copiar</h4><ul class="dots no"><li>O mundo de fantasia e o storytelling longo</li><li>Conta de usuário e login: aqui não existe</li><li>Hero centrado com bloco de texto médio, que pede mais atitude</li></ul></div></article>
+
+    <article class="box ref"><header><h3>Bootshaus (bônus)</h3><span class="tag ok"><i></i> Visto ao vivo</span></header>
+      <p class="seen">Hero com eyebrow, título em duas pesos ("WELCOME TO" fino / "BOOTSHAUS" forte), dois botões laranja, indicador lateral de seção e bloco de data empilhado (04 DEC 23:00) nos cards de evento.</p>
+      <div><h4 class="y">Pegar</h4><ul class="dots yes"><li>Bloco de data empilhado: dia grande, mês, hora</li><li>Indicador de seção lateral (já está no protótipo)</li></ul></div>
+      <div><h4 class="n">Não copiar</h4><ul class="dots no"><li>Gradiente laranja nos botões; muitos módulos soltos</li></ul></div></article>
+
+    <article class="box ref"><header><h3>Site atual da Privilège</h3><span class="tag ok"><i></i> Visto ao vivo</span></header>
+      <p class="seen">Uma tela rosa <code>#e5017e</code> com gradiente granulado em movimento, símbolo cromado à esquerda, "O MELHOR VERÃO DAS NOSSAS VIDAS." em fonte estendida, botões "Entre em contato" e "Aniversários". O erro de digitação do briefing já não existe.</p>
+      <div><h4 class="y">Manter</h4><ul class="dots yes"><li>O rosa e o grão como assinatura</li><li>A frase "O melhor verão das nossas vidas" (ótima como tagline de temporada)</li><li>Wordmark estendido de fonte do logo</li></ul></div>
+      <div><h4 class="n">Corrigir</h4><ul class="dots no"><li>Não há agenda, ingresso, mapa ou og:image</li><li>Símbolo cinza sem vida; a gente tem uma versão cromada e rosa</li></ul></div></article>
+  </div>
+</section>
+
+<!-- 2 ============================================================ -->
+<section id="rotas">
+  <div class="sec-head"><span class="sec-n">02</span><h2 class="h-lg">Três rotas criativas</h2><p class="lead">Mocks ilustrativos em CSS, com os nomes reais da agenda de Réveillon. Nenhum número ou artista inventado.</p></div>
+
+  <article class="route">
+    <div class="route-body">
+      <span class="tag"><i></i> Rota 1 · recomendada como espinha</span>
+      <h3 class="rn">Hora dourada</h3>
+      <p class="muted">O scroll é uma noite inteira. Começa no fim de tarde na praia, esquenta, escurece, e termina na pista. A paleta e a luz mudam com a rolagem; o rosa é o momento em que sol e noite se encontram.</p>
+      <div class="swatches"><div class="sw"><i style="background:#ffb547"></i>Âmbar</div><div class="sw"><i style="background:#ff6b4a"></i>Coral</div><div class="sw"><i style="background:#e5017e"></i>Rosa marca</div><div class="sw"><i style="background:#6c4dff"></i>Violeta</div><div class="sw"><i style="background:#05070f"></i>Noite</div></div>
+      <dl class="kv"><dt>Tipografia</dt><dd>Condensada 900 em caixa alta (títulos de pôster) + grotesk limpa. Wordmark estendido só na marca.</dd><dt>Hero</dt><dd>Vídeo de entardecer no mar com grão. O título "O melhor verão das nossas vidas" aparece em máscara; o fundo vira noite ao descer.</dd><dt>Motion</dt><dd>Variável global <code>--noite</code> (0 a 1) ligada ao scroll muda cor, grão e luz. Símbolo faz o papel de sol e de lua.</dd><dt>Peso</dt><dd><span class="pill a">leve</span> vídeo + CSS. WebGL só no desktop.</dd><dt>Risco</dt><dd>Depende de um bom vídeo de entardecer. Sem ele, perde metade da força.</dd></dl>
+    </div>
+    <div class="route-mock m1"><div class="sun"></div><div class="hz"></div><div class="t">O melhor<br>verão das<br>nossas vidas.</div><span class="mock-label">mock ilustrativo</span></div>
+  </article>
+
+  <article class="route flip">
+    <div class="route-body">
+      <span class="tag"><i></i> Rota 2 · para loader, transições e desktop</span>
+      <h3 class="rn">Convergência</h3>
+      <p class="muted">O símbolo como universo. Partículas e luz vêm de todos os lados e se juntam no oval. O oval vira loader, cursor, máscara de transição e portal para o vídeo. É o que o protótipo atual já faz na abertura.</p>
+      <div class="swatches"><div class="sw"><i style="background:#05070f"></i>Noite</div><div class="sw"><i style="background:#e5017e"></i>Rosa</div><div class="sw"><i style="background:#2f5bff"></i>Elétrico</div><div class="sw"><i style="background:#c9d0e6"></i>Cromo</div><div class="sw"><i style="background:#f4efe9"></i>Marfim</div></div>
+      <dl class="kv"><dt>Tipografia</dt><dd>Wordmark estendido fino em tracking largo + condensada para dados.</dd><dt>Hero</dt><dd>Partículas azuis e rosas convergem no símbolo em WebGL; mouse e giroscópio dobram a luz.</dd><dt>Motion</dt><dd>Máscara do símbolo entre páginas; loader em partículas; cursor com estados.</dd><dt>Peso</dt><dd><span class="pill c">pesado</span> exige versão leve no celular (vídeo ou CSS).</dd><dt>Risco</dt><dd>Fica "hiperclube" demais e perde a ideia de verão e mar.</dd></dl>
+    </div>
+    <div class="route-mock m2"><div class="dots"></div><div class="oval"><b>P</b></div><div class="t">PRIVILÈGE</div><span class="mock-label">mock ilustrativo</span></div>
+  </article>
+
+  <article class="route">
+    <div class="route-body">
+      <span class="tag"><i></i> Rota 3 · para a agenda</span>
+      <h3 class="rn">Pôster vivo</h3>
+      <p class="muted">O line-up como peça gráfica, cada noite com a sua cor, exatamente como a agenda do Instagram já faz. A temporada tem identidade própria ("Verão 2027") e o site inteiro troca de cor conforme o evento em foco.</p>
+      <div class="swatches"><div class="sw"><i style="background:#ff7a1f"></i>Livinho</div><div class="sw"><i style="background:#2468e0"></i>Panda</div><div class="sw"><i style="background:#14935a"></i>Artbat</div><div class="sw"><i style="background:#16808c"></i>Rayo</div><div class="sw"><i style="background:#9ed6f5"></i>Reabertura</div><div class="sw"><i style="background:#e9d7a8"></i>Réveillon</div></div>
+      <dl class="kv"><dt>Tipografia</dt><dd>Nome do artista em condensada enorme, ocupando a largura. Data como bloco empilhado.</dd><dt>Hero</dt><dd>Pôster animado da semana: os 7 nomes entram em fila e o fundo acompanha o hover.</dd><dt>Motion</dt><dd>Cor ambiente da página muda para a do evento no hover; card troca foto por vídeo.</dd><dt>Peso</dt><dd><span class="pill a">leve</span> só tipografia e cor.</dd><dt>Risco</dt><dd>Sem fotos de artistas, vira só texto colorido. Precisa dos pôsteres oficiais.</dd></dl>
+    </div>
+    <div class="route-mock m3"><h4>Semana de Réveillon 2027</h4>
+      <div class="row" style="background:#ff7a1f">Livinho <small>SÁB 26 · 23H</small></div>
+      <div class="row" style="background:#2468e0">Panda <small>DOM 27 · 21H</small></div>
+      <div class="row" style="background:#14935a">Artbat <small>SEG 28 · 22H</small></div>
+      <div class="row" style="background:#16808c">Rayo Festival <small>TER 29 · 23H</small></div>
+      <div class="row" style="background:#9ed6f5;color:#06223a">Reabertura Tropical <small>QUA 30 · 23H</small></div>
+      <div class="row" style="background:#e9d7a8;color:#2a1d05">Réveillon 2027 <small>QUI 31 · 22H</small></div>
+      <div class="row" style="background:#e5017e">Orochi <small>SÁB 02 · 22H</small></div>
+      <span class="mock-label">mock ilustrativo</span></div>
+  </article>
+
+  <div class="box" style="margin-top:20px">
+    <h3 class="h-md">Recomendação</h3>
+    <p>Rota 1 como história do scroll (do pôr do sol à pista), rota 3 como sistema de agenda e páginas de evento, rota 2 só no loader, nas transições de página e no hero do desktop. No celular o 3D sai e entra vídeo e CSS. Resultado: o site tem uma ideia (convergência), uma narrativa (a noite) e um produto (a agenda).</p>
+    <div class="grad" style="background:linear-gradient(90deg,#ffb547,#ff6b4a 28%,#e5017e 55%,#6c4dff 80%,#05070f)"></div>
+    <p class="small muted" style="margin-top:8px">O degradê coral, rosa e violeta é a própria ideia de "energias se encontrando". O rosa fica exatamente no meio, por isso é a cor da marca.</p>
+  </div>
+</section>
+
+<!-- 3 ============================================================ -->
+<section id="mapa">
+  <div class="sec-head"><span class="sec-n">03</span><h2 class="h-lg">Mapa do site e fluxo</h2></div>
+  <div class="tree">
+    <div class="n main"><b>Home</b><ul><li>12 seções (ver wireframe)</li></ul></div>
+    <div class="n"><b>Agenda</b><ul><li>Lista + calendário da temporada</li><li>Filtro por data e estilo</li></ul></div>
+    <div class="n main"><b>Evento /agenda/[slug]</b><ul><li>Artista, data, horário, gênero</li><li>Ingresso, setores, FAQ curto</li><li>Compartilhar, og:image própria</li></ul></div>
+    <div class="n"><b>Experiências</b><ul><li>Pista</li><li>Camarotes e VIP</li><li>Aniversários</li><li>Grupos e empresas</li></ul></div>
+    <div class="n main"><b>Aniversários</b><ul><li>Formulário curto</li><li>Abre WhatsApp pronto</li></ul></div>
+    <div class="n"><b>A casa</b><ul><li>Espaço e setores</li><li>Como chegar e estacionamento</li></ul></div>
+    <div class="n"><b>Galeria e aftermovies</b><ul><li>Por noite</li><li>Vídeos verticais</li></ul></div>
+    <div class="n"><b>FAQ e regras</b><ul><li>Idade, dress code</li><li>Documentos, horários</li></ul></div>
+    <div class="n"><b>Contato</b><ul><li>WhatsApp, Instagram, e-mail</li></ul></div>
+  </div>
+  <p class="small muted" style="margin:10px 0 24px">Em destaque: as três páginas que mais convertem. Todas as páginas de evento têm URL limpa e pixel.</p>
+
+  <h3 class="h-md" style="margin-bottom:12px">Fluxo principal: Instagram até a conversão</h3>
+  <div class="flow">
+    <div class="step"><b>Instagram</b><small>Story, reel ou bio com link</small></div>
+    <div class="step"><b>Página do evento</b><small>Link direto com UTM. Hero com data e botão em menos de 5 segundos.</small></div>
+    <div class="step"><b>Decisão</b><small>Ingresso, camarote ou aniversário</small></div>
+    <div class="step"><b>Conversão</b><small>Ingresso: plataforma de venda. Camarote ou aniversário: WhatsApp pré-preenchido.</small></div>
+    <div class="step"><b>Fica na lista</b><small>Quem não comprou entra na lista com e-mail ou WhatsApp</small></div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="box"><span class="eyebrow">Caminho A</span><p style="margin-top:6px"><b>Quem quer ir hoje:</b> story do evento, página do evento, ingresso. 3 toques.</p></div>
+    <div class="box"><span class="eyebrow">Caminho B</span><p style="margin-top:6px"><b>Quem quer comemorar:</b> bio, aniversários, formulário, WhatsApp com tudo preenchido.</p></div>
+    <div class="box"><span class="eyebrow">Caminho C</span><p style="margin-top:6px"><b>Quem está só olhando:</b> home, agenda, "Entre na lista". Lead para campanhas.</p></div>
+  </div>
+</section>
+
+<!-- 4 ============================================================ -->
+<section id="wire">
+  <div class="sec-head"><span class="sec-n">04</span><h2 class="h-lg">Wireframes</h2><p class="lead">Home e página de evento, celular e desktop. Role dentro de cada tela. Os textos de bloco são funções, não copy final.</p></div>
+
+  <div class="wfs">
+    <div>
+      <div class="wf-title"><b>Home · celular</b><span class="small muted">390 px, 1 coluna</span></div>
+      <div class="dev phone"><div class="scr"><div class="wf">
+        <div class="b nav"><span>☰</span><span>PRIVILÈGE</span><span>Ingresso</span></div>
+        <div class="b vid" style="height:300px"><div><em>1 · Hero</em>Vídeo vertical 9:16 em loop<br><b>O MELHOR VERÃO DAS NOSSAS VIDAS</b><br>Contagem: próxima noite</div></div>
+        <div class="r r2"><div class="b cta" style="height:40px">Garantir ingresso</div><div class="b ghost" style="height:40px">Ver agenda</div></div>
+        <div class="b" style="height:36px"><div><em>2 · Faixa de artistas</em>só anda com o scroll</div></div>
+        <div class="b" style="height:210px"><div><em>3 · Próximos eventos</em>Cards 4:5 em swipe<br>data empilhada + botão</div></div>
+        <div class="b" style="height:120px"><div><em>4 · Manifesto</em>Palavras acendem com o scroll</div></div>
+        <div class="b" style="height:150px"><div><em>5 · Experiências</em>Pista · Camarote · Aniversário<br>(acordeão, CTA em cada)</div></div>
+        <div class="b" style="height:130px"><div><em>6 · A casa</em>Foto em camadas + pontos<br>(palco · bar · camarotes)</div></div>
+        <div class="b" style="height:100px"><div><em>7 · Galeria</em>2 colunas, velocidades diferentes<br>lightbox com swipe</div></div>
+        <div class="b" style="height:130px"><div><em>8 · Aniversários</em>Nome · data · pessoas · tipo<br><b>Abrir WhatsApp</b></div></div>
+        <div class="b" style="height:130px"><div><em>9 · Instagram / TikTok</em>Reels verticais</div></div>
+        <div class="b" style="height:90px"><div><em>10 · Entre na lista</em>E-mail ou WhatsApp</div></div>
+        <div class="b" style="height:130px"><div><em>11 · Footer</em>Endereço, mapa, redes<br><b>Te vejo na pista</b></div></div>
+      </div></div></div>
+    </div>
+
+    <div>
+      <div class="wf-title"><b>Home · desktop</b><span class="small muted">1440 px, 12 colunas</span></div>
+      <div class="dev desk"><div class="scr"><div class="wf">
+        <div class="b nav"><span>☰ Menu</span><span>PRIVILÈGE</span><span>Garantir ingresso</span></div>
+        <div class="b vid" style="height:260px"><div><em>1 · Hero</em>Vídeo 16:9 + partículas WebGL<br><b>ONDE AS ENERGIAS SE ENCONTRAM</b><br>Contagem · CTA duplo</div></div>
+        <div class="b" style="height:34px"><div><em>2 · Faixa de artistas</em>acelera com o scroll</div></div>
+        <div class="r r4"><div class="b" style="height:170px"><div><em>3 · Evento</em>Pôster</div></div><div class="b" style="height:170px">Evento</div><div class="b" style="height:170px">Evento</div><div class="b" style="height:170px">Evento (rolagem horizontal fixada)</div></div>
+        <div class="b" style="height:130px"><div><em>4 · Manifesto</em>Texto gigante revelado por palavra + imagens em máscara</div></div>
+        <div class="r r3"><div class="b" style="height:150px"><div><em>5 · Pista</em>painel expansível</div></div><div class="b" style="height:150px">Camarote</div><div class="b" style="height:150px">Aniversário</div></div>
+        <div class="r r21"><div class="b" style="height:170px"><div><em>6 · A casa</em>Foto em camadas com pontos clicáveis</div></div><div class="b" style="height:170px">Legenda do ponto</div></div>
+        <div class="b" style="height:150px"><div><em>7 · Galeria</em>4 colunas com parallax por coluna</div></div>
+        <div class="r r2"><div class="b" style="height:160px"><div><em>8 · Aniversários</em>Texto + benefícios curtos</div></div><div class="b" style="height:160px">Formulário curto, vira WhatsApp</div></div>
+        <div class="r r2"><div class="b" style="height:130px"><div><em>9 · Redes</em>Feed vertical</div></div><div class="b" style="height:130px"><div><em>10 · Lista</em>E-mail ou WhatsApp</div></div></div>
+        <div class="b" style="height:130px"><div><em>11 · Footer</em>Símbolo animado · endereço · mapa · redes · Te vejo na pista</div></div>
+      </div></div></div>
+    </div>
+
+    <div>
+      <div class="wf-title"><b>Evento · celular</b><span class="small muted">com barra de ingresso fixa</span></div>
+      <div class="dev phone"><div class="scr"><div class="wf">
+        <div class="b nav"><span>←</span><span>PRIVILÈGE</span><span>Compartilhar</span></div>
+        <div class="b vid" style="height:300px"><div><em>Hero</em>Pôster 4:5 ou vídeo<br>cor do evento como fundo</div></div>
+        <div class="b" style="height:70px"><div><em>Título</em><b>PANDA</b><br>Dom 27 DEZ · 21H · Show</div></div>
+        <div class="b" style="height:50px"><div><em>Contagem</em>00 dias 00 h 00 min</div></div>
+        <div class="b" style="height:110px"><div><em>Setores</em>Pista · Camarote · VIP<br>(a confirmar com a casa)</div></div>
+        <div class="b" style="height:80px"><div><em>Line-up e horários</em>Só o que for confirmado</div></div>
+        <div class="b" style="height:100px"><div><em>FAQ curto</em>Idade 18+ · documento · dress code</div></div>
+        <div class="b" style="height:80px"><div><em>Como chegar</em>Estrada do Mar · mapa</div></div>
+        <div class="b ghost" style="height:44px">Reservar camarote no WhatsApp</div>
+        <div class="b" style="height:110px"><div><em>Outras noites</em>Carrossel</div></div>
+      </div>
+      <div class="sticky-cta"><div class="b cta">Garantir ingresso</div></div></div></div>
+    </div>
+
+    <div>
+      <div class="wf-title"><b>Evento · desktop</b><span class="small muted">2 colunas, CTA acompanha</span></div>
+      <div class="dev desk"><div class="scr"><div class="wf">
+        <div class="b nav"><span>☰ Menu</span><span>PRIVILÈGE</span><span>Garantir ingresso</span></div>
+        <div class="r r12">
+          <div class="b vid" style="height:360px"><div><em>Pôster / vídeo</em>Cor do evento ocupa a página<br>(troca no hover do card de origem)</div></div>
+          <div class="wf" style="padding:0">
+            <div class="b" style="height:84px"><div><em>Título</em><b>PANDA</b><br>Dom 27 DEZ · 21H</div></div>
+            <div class="b" style="height:52px"><div><em>Contagem</em>00 : 00 : 00</div></div>
+            <div class="b cta" style="height:52px">Garantir ingresso</div>
+            <div class="b ghost" style="height:44px">Camarote no WhatsApp</div>
+            <div class="b" style="height:110px"><div><em>Setores</em>(a confirmar)</div></div>
+          </div>
+        </div>
+        <div class="r r3"><div class="b" style="height:110px"><div><em>Line-up</em>confirmado</div></div><div class="b" style="height:110px"><div><em>FAQ</em>idade · dress code</div></div><div class="b" style="height:110px"><div><em>Como chegar</em>mapa</div></div></div>
+        <div class="b" style="height:130px"><div><em>Outras noites</em>Carrossel de pôsteres com setas</div></div>
+        <div class="b" style="height:90px"><div><em>Footer</em></div></div>
+      </div></div></div>
+    </div>
+  </div>
+  <div class="legend"><span>bloco de conteúdo</span><span class="v">mídia (vídeo ou foto)</span><span class="c">ação principal</span></div>
+</section>
+
+<!-- 5 ============================================================ -->
+<section id="ds">
+  <div class="sec-head"><span class="sec-n">05</span><h2 class="h-lg">Style tiles e design system</h2></div>
+
+  <h3 class="h-md" style="margin-bottom:12px">Cor</h3>
+  <div class="ds-colors">
+    <div class="col"><i style="background:#05070f"></i><div><b>Noite</b><span>#05070F · fundo base</span></div></div>
+    <div class="col"><i style="background:#0b0f1d"></i><div><b>Superfície</b><span>#0B0F1D · cards e painéis</span></div></div>
+    <div class="col"><i style="background:#f4efe9"></i><div><b>Marfim</b><span>#F4EFE9 · texto (contraste 17:1)</span></div></div>
+    <div class="col"><i style="background:#e5017e"></i><div><b>Rosa marca</b><span>#E5017E · CTA, destaque (usar em texto grande ou botão)</span></div></div>
+    <div class="col"><i style="background:#ff3aa6"></i><div><b>Rosa texto</b><span>#FF3AA6 · rosa legível sobre noite</span></div></div>
+    <div class="col"><i style="background:#ff6b4a"></i><div><b>Coral</b><span>#FF6B4A · pôr do sol</span></div></div>
+    <div class="col"><i style="background:#ffb547"></i><div><b>Âmbar</b><span>#FFB547 · foco, alerta, luz quente</span></div></div>
+    <div class="col"><i style="background:#6c4dff"></i><div><b>Violeta</b><span>#6C4DFF · pista, noite avançada</span></div></div>
+  </div>
+  <div class="grad" style="background:linear-gradient(90deg,#ffb547,#ff6b4a 28%,#e5017e 55%,#6c4dff 80%,#05070f)"></div>
+  <p class="small muted" style="margin-top:8px">Degradê "Convergência". Cada evento ganha uma cor própria (a mesma dos pôsteres do Instagram) que vira cor ambiente da página dele. Estados: sucesso <code>#2FD08A</code>, atenção <code>#FFB547</code>, erro <code>#FF5A5F</code>.</p>
+
+  <h3 class="h-md" style="margin:34px 0 12px">Tipografia</h3>
+  <div class="spec">
+    <div><small>Display XXL</small><div class="sample-xl">Onde as energias</div></div>
+    <div><small>Famílias</small><div><b>Barlow Condensed 900</b> (títulos, datas, nomes) · <b>Manrope 300 a 800</b> (texto e UI) · <b style="font-family:var(--wide);font-weight:300;letter-spacing:.2em">PRIVILÈGE</b> (só wordmark). Opções pagas para trocar depois: Druk, Neue Haas Display.</div></div>
+    <div><small>Escala</small><div class="small">Display <code>clamp(4rem, 14vw, 14rem)</code> · H1 <code>clamp(3rem, 8vw, 8rem)</code> · H2 <code>clamp(2.2rem, 5vw, 4.4rem)</code> · H3 <code>1.6 a 2rem</code> · Corpo <code>16 a 18px / 1,6</code> · Rótulo <code>11px, caixa alta, tracking 0,22em, 800</code></div></div>
+    <div><small>Regras</small><div class="small">Títulos ocupam a largura; linhas curtas (até 3). Corpo com no máximo 62 caracteres por linha. Números sempre tabulares. Nunca contorno (stroke) em fonte variável.</div></div>
+  </div>
+
+  <h3 class="h-md" style="margin:34px 0 12px">Grid, espaço e forma</h3>
+  <div class="grid g3">
+    <div class="box"><b>Grid desktop</b><p class="small muted">12 colunas, máx. 1320 px, gutter 24, margem 5vw (mín. 20)</p></div>
+    <div class="box"><b>Grid celular</b><p class="small muted">4 colunas, margem 16, gutter 12. Cards 4:5 com 74vw em swipe</p></div>
+    <div class="box"><b>Espaço</b><p class="small muted">Escala 4/8/12/16/24/32/48/72/120. Seções com 96 a 160 px de respiro no desktop</p></div>
+    <div class="box"><b>Raio</b><p class="small muted">Botões 999 · cards 16 · campos 0 (só linha embaixo) · imagens 4 a 8</p></div>
+    <div class="box"><b>Elevação</b><p class="small muted">Sem sombra cinza. Glow rosa só em CTA e foco. Cards ganham sombra na cor do evento</p></div>
+    <div class="box"><b>Ícones</b><p class="small muted">Linha 1,5 px, cantos arredondados, só quando substituem texto (seta, menu, play)</p></div>
+  </div>
+
+  <h3 class="h-md" style="margin:34px 0 12px">Botões e estados</h3>
+  <div class="box states">
+    <div class="row"><small>Primário</small><a class="btn p">Garantir ingresso →</a><a class="btn p h">Hover</a><a class="btn p f">Foco</a><a class="btn p l">Carregando</a><a class="btn p d">Desativado</a></div>
+    <div class="row"><small>Secundário</small><a class="btn s">Ver agenda</a><a class="btn s h">Hover</a><a class="btn s f">Foco</a><a class="btn s d">Desativado</a></div>
+    <div class="row"><small>Texto</small><a class="btn g">Agenda completa ↗</a><a class="btn g h">Hover</a></div>
+    <p class="small muted">Alvo mínimo 44×44 px. Foco sempre visível (anel âmbar). Hover tem efeito magnético só no desktop.</p>
+  </div>
+
+  <h3 class="h-md" style="margin:34px 0 12px">Cards de evento</h3>
+  <div class="grid g4">
+    <div class="evc" style="background:linear-gradient(155deg,#2468e0,#0b2a6b)"><span class="w">Domingo</span><span class="s">Vendas abertas</span><div class="d">27<small>DEZ<br>21H</small></div><div class="n">Panda</div></div>
+    <div class="evc sold" style="background:linear-gradient(155deg,#14935a,#073a26)"><span class="w">Segunda</span><span class="s">Esgotado</span><div class="d">28<small>DEZ<br>22H</small></div><div class="n">Artbat</div></div>
+    <div class="evc soon" style="background:linear-gradient(155deg,#e5017e,#12020c)"><span class="w">Em breve</span><span class="s">Avise-me</span><div class="d">Data<small>a confirmar</small></div><div class="n">Próxima noite</div></div>
+    <div class="evc" style="background:linear-gradient(155deg,#e9d7a8,#b08d4a);color:#2a1d05"><span class="w">Quinta</span><span class="s" style="color:#fff">Últimos lotes</span><div class="d">31<small>DEZ<br>22H</small></div><div class="n">Réveillon 2027</div></div>
+  </div>
+  <p class="small muted" style="margin-top:8px">Estados: aberto, esgotado, em breve, últimos lotes. O texto do cartão escuro ou claro é escolhido pela cor do evento (contraste mínimo 4.5:1).</p>
+
+  <h3 class="h-md" style="margin:34px 0 12px">Campos, contagem e barra de ingresso</h3>
+  <div class="grid g2">
+    <div class="box"><div class="grid" style="gap:18px">
+      <div class="field"><label for="f1">Nome</label><input id="f1" value="Ana Souza"></div>
+      <div class="field"><label for="f2">Data do aniversário</label><input id="f2" placeholder="dd/mm/aaaa"></div>
+      <div class="field err"><label for="f3">Nº de pessoas</label><input id="f3" value="0"><span class="m">Informe um número maior que zero.</span></div>
+      <div class="field"><label for="f4">Tipo de reserva</label><select id="f4"><option>Pista</option><option>Camarote</option></select></div>
+    </div><p class="small muted" style="margin-top:14px">Campos só com linha embaixo; erro em vermelho com texto que diz como corrigir. Máscara de data e de WhatsApp.</p></div>
+    <div class="box"><span class="eyebrow">Contagem</span><div class="cd" style="margin:10px 0 22px"><div><b>26</b><small>dias</small></div><div><b>04</b><small>horas</small></div><div><b>51</b><small>min</small></div></div>
+      <span class="eyebrow">Chips</span><div style="display:flex;gap:6px;margin:8px 0 22px;flex-wrap:wrap"><span class="chip">Sábado</span><span class="chip" style="background:var(--brand)">26 DEZ</span><span class="chip">23H</span></div>
+      <span class="eyebrow">Barra de ingresso (celular)</span><div style="margin-top:8px;background:#0b0f1d;border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;justify-content:space-between"><div class="small"><b>Panda</b><br><span class="muted">27 DEZ · 21H</span></div><a class="btn p" style="padding:13px 20px">Ingresso →</a></div></div>
+  </div>
+</section>
+
+<!-- 6 ============================================================ -->
+<section id="motion">
+  <div class="sec-head"><span class="sec-n">06</span><h2 class="h-lg">Guia de motion</h2><p class="lead">Motion é a linguagem da marca, mas nunca esconde data, preço ou o botão de compra. Cada animação abaixo tem gatilho, duração, curva, comportamento no celular e na versão reduzida.</p></div>
+
+  <div class="tokens">
+    <div class="box curve"><b>Entrada (expo.out)</b><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M0 60 C16 60 30 6 100 0"/></svg><div class="bar e"></div><span class="small muted"><code>cubic-bezier(.16, 1, .3, 1)</code> · títulos, cards, máscaras</span></div>
+    <div class="box curve"><b>Suave (quart.out)</b><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M0 60 C25 60 50 0 100 0"/></svg><div class="bar q"></div><span class="small muted"><code>cubic-bezier(.25, 1, .5, 1)</code> · hover, cursor, botões</span></div>
+    <div class="box curve"><b>Transição (in-out)</b><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M0 60 C76 60 24 0 100 0"/></svg><div class="bar i"></div><span class="small muted"><code>cubic-bezier(.76, 0, .24, 1)</code> · troca de página, portal</span></div>
+    <div class="box"><b>Durações</b><p class="small muted" style="margin-top:6px">Micro 0,24 s · Base 0,6 s · Cena 1,2 s · Abertura até 1,5 s no 1º acesso<br>Stagger de letra 0,03 a 0,06 s · de card 0,09 a 0,15 s</p></div>
+  </div>
+
+  <div class="tbl" style="margin-top:22px"><table>
+    <thead><tr><th>#</th><th>Animação</th><th>Gatilho</th><th>Duração e curva</th><th>Desktop</th><th>Celular</th><th>Movimento reduzido</th></tr></thead>
+    <tbody>
+      <tr><td>M1</td><td>Loader do símbolo</td><td>1º acesso na sessão</td><td>até 1,5 s · expo.out</td><td>Partículas formam o oval, contador 0 a 100</td><td>Oval desenha o contorno (SVG), sem partículas</td><td>Fade do símbolo, 0,4 s. Visita seguinte: pula.</td></tr>
+      <tr><td>M2</td><td>Título do hero</td><td>Fim do loader</td><td>1,2 s · stagger 0,04 s/letra · expo.out</td><td>Letra a letra em máscara</td><td>Por linha</td><td>Fade único</td></tr>
+      <tr><td>M3</td><td>Vídeo do hero</td><td>Carregamento</td><td>fade-in 0,6 s</td><td>16:9, loop, mudo</td><td>9:16 mais leve; poster primeiro (LCP)</td><td>Só o poster</td></tr>
+      <tr><td>M4</td><td>Partículas convergentes</td><td>Hero visível</td><td>contínuo · segue mouse</td><td>WebGL, segue o mouse</td><td>Versão leve em CSS/Canvas ou desligada</td><td>Desligada</td></tr>
+      <tr><td>M5</td><td>Faixa de artistas <span class="pill b">confirmar</span></td><td>Scroll</td><td>velocidade = velocidade do scroll</td><td>Anda e inclina com a rolagem. Parada quando você não rola.</td><td>Igual, sem inclinar</td><td>Parada, lista estática</td></tr>
+      <tr><td>M6</td><td>Cards de evento</td><td>Scroll (desktop) / swipe (celular)</td><td>scrub · expo.out</td><td>Rolagem horizontal fixada</td><td>Swipe nativo com snap + setas</td><td>Sem fixar; lista vertical</td></tr>
+      <tr><td>M7</td><td>Hover do card</td><td>Mouse sobre o card</td><td>0,5 s · quart.out</td><td>Foto vira vídeo; cor da página muda para a do evento</td><td>Toque longo ou 1º toque do carrossel mostra vídeo</td><td>Só troca de cor</td></tr>
+      <tr><td>M8</td><td>Manifesto</td><td>Scroll (scrub)</td><td>palavra a palavra · linear</td><td>Palavras acendem</td><td>Igual</td><td>Texto já visível</td></tr>
+      <tr><td>M9</td><td>Imagens em máscara</td><td>Entrada na tela</td><td>1,1 s · expo.out</td><td>Revela por máscara do símbolo</td><td>Revela por baixo</td><td>Fade</td></tr>
+      <tr><td>M10</td><td>Painéis de experiência</td><td>Clique/toque</td><td>0,7 s · in-out</td><td>Painel expande, outros recolhem</td><td>Acordeão vertical</td><td>Sem animar altura</td></tr>
+      <tr><td>M11</td><td>Pontos da casa</td><td>Clique no ponto</td><td>0,5 s · quart.out</td><td>Foto em camadas com parallax e legenda</td><td>Sem parallax; legenda abaixo</td><td>Sem parallax</td></tr>
+      <tr><td>M12</td><td>Galeria em colunas</td><td>Scroll</td><td>parallax 0,8x a 1,2x</td><td>4 colunas, velocidades diferentes</td><td>2 colunas, parallax leve</td><td>Grade parada</td></tr>
+      <tr><td>M13</td><td>Tipografia cinética</td><td>Velocidade de scroll</td><td>skew máx 4° · suave</td><td>Títulos distorcem com a velocidade</td><td>Desligado</td><td>Desligado</td></tr>
+      <tr><td>M14</td><td>Transição de página</td><td>Clique de navegação</td><td>0,9 s · in-out</td><td>Símbolo cresce e revela a próxima página</td><td>Cortina rápida de 0,4 s</td><td>Fade 0,2 s</td></tr>
+      <tr><td>M15</td><td>Cursor</td><td>Mouse</td><td>0,45 s · quart.out</td><td>Estados: ver, arrastar, play</td><td>Não existe</td><td>Cursor simples</td></tr>
+      <tr><td>M16</td><td>Botões magnéticos e glow</td><td>Hover</td><td>elástico curto</td><td>Puxa 20 a 30% do deslocamento</td><td>Escala ao toque 0,98</td><td>Sem puxar</td></tr>
+      <tr><td>M17</td><td>Ambiente Pôr do sol → pista</td><td>Scroll global</td><td>variável <code>--noite</code> 0 a 1</td><td>Muda cor, grão e luz</td><td>Muda só a cor de fundo</td><td>Cor fixa por seção</td></tr>
+      <tr><td>M18</td><td>Luz e estrobo <span class="pill b">confirmar</span></td><td>Seção "pista" apenas</td><td>flash 120 ms, máx. 2 por visita</td><td>Pulso fino e rosa em momentos de ênfase</td><td>Desligado</td><td>Desligado. Nunca mais de 3 flashes por segundo (segurança).</td></tr>
+      <tr><td>M19</td><td>Som <span class="pill b">confirmar</span></td><td>Clique em "ligar som"</td><td>fade 0,6 s</td><td>Loop da casa; elementos pulsam no BPM</td><td>Igual, após toque</td><td>Pulso visual desligado</td></tr>
+      <tr><td>M20</td><td>Contadores e contagem</td><td>Entrada na tela</td><td>1,6 s · quart.out</td><td>Números sobem</td><td>Igual</td><td>Valor final</td></tr>
+      <tr><td>M21</td><td>Barra de ingresso fixa</td><td>Scroll para baixo</td><td>0,4 s · expo.out</td><td>—</td><td>Sobe depois do hero e fica; esconde ao digitar</td><td>Aparece sem animar</td></tr>
+    </tbody></table></div>
+
+  <div class="grid g3" style="margin-top:22px">
+    <div class="box"><h3 class="h-md pink">Orçamento de performance</h3><ul class="dots small"><li>LCP abaixo de 2,5 s no 4G</li><li>JS inicial até 170 kB gzip</li><li>3D carrega só se o aparelho aguenta</li><li>Poster do hero até 80 kB (AVIF/WebP)</li><li>CLS abaixo de 0,05</li></ul><p class="small muted" style="margin-top:8px">Hoje o protótipo está acima: ~440 kB de JS gzip e 8,7 MB de mídia. A meta exige dividir o código e servir versões por aparelho.</p></div>
+    <div class="box"><h3 class="h-md pink">Quando liga o 3D</h3><div class="codebox"><span class="k">const</span> heavy = hover &amp;&amp; pointer:fine
+  &amp;&amp; deviceMemory &gt;= 4
+  &amp;&amp; !saveData &amp;&amp; !reducedMotion
+<span class="c">// senão: vídeo + CSS</span></div></div>
+    <div class="box"><h3 class="h-md pink">Regra de ouro</h3><p class="small">Se uma animação atrasa a leitura de data, preço ou botão, ela perde. Informação sempre visível no primeiro quadro estático, e o movimento vem por cima.</p></div>
+  </div>
+</section>
+
+<!-- 7 ============================================================ -->
+<section id="proto">
+  <div class="sec-head"><span class="sec-n">07</span><h2 class="h-lg">Protótipo navegável</h2></div>
+  <div class="grid g2">
+    <div class="box"><h3 class="h-md">O que existe hoje</h3><p>Um protótipo funcional em código, já publicado: <a href="https://privilegesul.vercel.app" target="_blank" rel="noopener" style="color:var(--brand-t)">privilegesul.vercel.app</a>. Ele demonstra as animações principais de verdade (abertura cinematográfica, hero com vídeo, agenda com setas, menu, "A casa" com foto), e é mais fiel do que um clique em Figma.</p>
+      <ul class="dots small" style="margin-top:12px">
+        <li><span class="pill a">feito</span> Abertura, hero com vídeo, contagem, cursor, menu, indicador lateral</li>
+        <li><span class="pill a">feito</span> Agenda real da Semana de Réveillon com setas</li>
+        <li><span class="pill b">parcial</span> Manifesto, experiências (hoje 3 passos), lista de e-mail (simulada)</li>
+        <li><span class="pill c">falta</span> Marquee, galeria, aniversários + WhatsApp, página de evento, mapa da casa, rastreamento, og:image</li>
+        <li><span class="pill d">ajustar</span> Paleta: o protótipo é azul-noite, a marca é rosa</li>
+      </ul></div>
+    <div class="box"><h3 class="h-md">Figma</h3><p>Não consigo entregar o arquivo de Figma agora: o conector do Figma exige login que eu não faço daqui. Duas saídas: você autoriza o Figma no conector do Claude e eu gero as telas e os componentes lá, ou usamos este documento + o protótipo como fonte da verdade e a LAX monta o Figma a partir do design system acima.</p><p class="small muted">Recomendo a segunda para a demo de quarta, e a primeira depois que a rota estiver aprovada.</p></div>
+  </div>
+</section>
+
+<!-- 8 ============================================================ -->
+<section id="assets">
+  <div class="sec-head"><span class="sec-n">08</span><h2 class="h-lg">Assets que a LAX precisa captar</h2><p class="lead">Foto e vídeo são o gargalo. Sem gente real, suor e luz de palco, nenhuma tipografia salva. Prioridade P0 trava a demo; P1 trava o lançamento.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Asset</th><th>Formato e resolução</th><th>Duração/qtd</th><th>Onde usa</th><th>Prioridade</th></tr></thead>
+    <tbody>
+      <tr><td>Vídeo do hero (aftermovie)</td><td>16:9 1920×1080 e 9:16 1080×1920, H.264 + WebM, sem áudio</td><td>12 a 20 s em loop, até 3 MB por versão</td><td>Hero, abertura</td><td><span class="pill c">P0</span></td></tr>
+      <tr><td>Vídeo de entardecer no mar</td><td>16:9 4K → entrega 1080p, 9:16</td><td>10 a 15 s</td><td>Início da narrativa "hora dourada"</td><td><span class="pill c">P0</span></td></tr>
+      <tr><td>Fotos de pista</td><td>JPG alta (mín. 3000 px lado maior)</td><td>40 a 60</td><td>Galeria, manifesto, experiências</td><td><span class="pill c">P0</span></td></tr>
+      <tr><td>Fotos de detalhe</td><td>JPG alta</td><td>20 a 30 (copo, pulseira, mãos, luz)</td><td>Máscaras e transições</td><td><span class="pill b">P1</span></td></tr>
+      <tr><td>Fotos e drone do espaço</td><td>JPG alta + vídeo 4K</td><td>palco, bar, camarotes, entrada, estacionamento, vista aérea</td><td>"A casa" com pontos clicáveis</td><td><span class="pill c">P0</span></td></tr>
+      <tr><td>Pôsteres por evento</td><td>1080×1350 e 1080×1920, PSD/PNG + arte final</td><td>1 por noite</td><td>Cards, página de evento, og:image 1200×630</td><td><span class="pill c">P0</span></td></tr>
+      <tr><td>Fotos oficiais dos artistas</td><td>PNG/WebP com fundo recortado + autorização</td><td>1 a 2 por artista</td><td>Cards e página de evento</td><td><span class="pill b">P1</span></td></tr>
+      <tr><td>Aftermovies por noite</td><td>9:16 1080×1920 e 16:9</td><td>30 a 45 s cada</td><td>Galeria, página de evento, redes</td><td><span class="pill b">P1</span></td></tr>
+      <tr><td>Reels e cortes para o feed</td><td>9:16, H.264</td><td>6 a 12 cortes de 8 a 15 s</td><td>Seção Instagram/TikTok</td><td><span class="pill b">P1</span></td></tr>
+      <tr><td>Logo e símbolo em vetor</td><td>SVG/AI + manual, versões positiva e negativa</td><td>—</td><td>Tudo (o símbolo 3D vira modelo fiel)</td><td><span class="pill c">P0</span></td></tr>
+      <tr><td>Fonte do wordmark</td><td>Arquivo e licença web</td><td>—</td><td>Logo e títulos de marca</td><td><span class="pill b">P1</span></td></tr>
+      <tr><td>Loop de som da casa</td><td>MP3/OGG 128 kbps, licenciado</td><td>30 a 60 s em loop</td><td>Botão "ligar som" (se aprovado)</td><td><span class="pill a">P2</span></td></tr>
+      <tr><td>Textos e regras</td><td>Documento</td><td>FAQ, idade, dress code, documentos, horários, setores</td><td>FAQ, página de evento</td><td><span class="pill c">P0</span></td></tr>
+      <tr><td>Dados operacionais</td><td>Documento</td><td>WhatsApp, e-mail, Instagram, link de ingresso por evento</td><td>CTAs e rastreamento</td><td><span class="pill c">P0</span></td></tr>
+      <tr><td>Autorização de imagem</td><td>Termo</td><td>Pessoas filmadas/fotografadas</td><td>Uso comercial no site e anúncios</td><td><span class="pill c">P0</span></td></tr>
+    </tbody></table></div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="box"><h3 class="h-md">Como filmar</h3><ul class="dots small"><li>Câmera estável, sem texto nem logo de terceiros no quadro</li><li>Gente real: rosto, suor, mão para cima, copo</li><li>Mesmo plano em horizontal e em vertical</li></ul></div>
+    <div class="box"><h3 class="h-md">Nome dos arquivos</h3><div class="codebox">2026-12-27_panda_hero_16x9.mp4
+2026-12-27_panda_poster_4x5.jpg
+casa_palco_01.jpg</div></div>
+    <div class="box"><h3 class="h-md">Direitos</h3><p class="small">Banco de imagem e stock estão fora (o vídeo do protótipo é um placeholder). Música só com licença para uso comercial na internet.</p></div>
+  </div>
+</section>
+
+<!-- extras ====================================================== -->
+<section id="dados">
+  <div class="sec-head"><span class="eyebrow">Conversão, dados e técnico</span><h2 class="h-lg">Para vender e medir</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Evento</th><th>GA4</th><th>Meta Pixel</th><th>Gatilho</th></tr></thead>
+    <tbody>
+      <tr><td>Ver página de evento</td><td><code>view_item</code></td><td><code>ViewContent</code></td><td>Carrega /agenda/[slug]</td></tr>
+      <tr><td>Clique em ingresso</td><td><code>begin_checkout</code> + <code>event_id</code></td><td><code>InitiateCheckout</code></td><td>Botão para a plataforma de venda (UTM e fbclid repassados)</td></tr>
+      <tr><td>Clique em WhatsApp</td><td><code>contact</code> (contexto)</td><td><code>Contact</code></td><td>Qualquer botão de WhatsApp</td></tr>
+      <tr><td>Formulário de aniversário</td><td><code>generate_lead</code></td><td><code>Lead</code></td><td>Envio válido, antes de abrir o WhatsApp</td></tr>
+      <tr><td>Entrar na lista</td><td><code>sign_up</code></td><td><code>CompleteRegistration</code></td><td>Envio com consentimento</td></tr>
+      <tr><td>Play de aftermovie</td><td><code>video_start</code></td><td>—</td><td>Clique em play</td></tr>
+    </tbody></table></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="box"><h3 class="h-md">WhatsApp pré-preenchido</h3><div class="codebox"><span class="c">// evento</span>
+"Oi! Vi o {evento} ({data}) no site da Privilège e
+quero saber de camarote."
+<span class="c">// aniversário</span>
+"Oi! Quero fazer meu aniversário na Privilège.
+Nome: {nome} · Data: {data} · Pessoas: {n} · Tipo: {tipo}"</div><p class="small muted" style="margin-top:8px">Número do WhatsApp ainda a confirmar com o cliente.</p></div>
+    <div class="box"><h3 class="h-md">SEO local e compartilhamento</h3><ul class="dots small"><li>Título: "Festa em Xangri-lá | Privilège, o melhor verão do litoral gaúcho"</li><li>Página por evento com <code>og:image</code> 1200×630 gerada do pôster</li><li>JSON-LD <code>Event</code> por noite e <code>NightClub</code> para a casa (endereço: Estrada do Mar, RS 389)</li><li>Páginas-alvo: "aniversário Xangri-lá", "eventos verão litoral norte RS"</li><li>Cookies: barra fina no rodapé (LGPD), sem modal</li></ul></div>
+    <div class="box"><h3 class="h-md">Stack proposta</h3><ul class="dots small"><li><b>Next.js na Vercel</b> (SSG): páginas de evento com metadados e imagem de compartilhamento próprios, algo que o protótipo atual em Vite não faz</li><li><b>Sanity</b> (ou similar): a equipe cadastra evento, line-up, foto e banner sem código</li><li>Motion isolado em componentes: loader, hero, cards, cursor, transição</li></ul></div>
+    <div class="box"><h3 class="h-md">Modelo de conteúdo (CMS)</h3><div class="codebox">evento { titulo, slug, data, abre, generos[],
+  lineup[], poster, video, corAmbiente,
+  linkIngresso, setores[], status, seo }
+artista { nome, foto, links }
+experiencia { tipo, texto, cta }
+config { whatsapp, instagram, endereco }</div></div>
+  </div>
+  <div class="box" style="margin-top:16px"><h3 class="h-md">Ordem de trabalho sugerida</h3>
+    <div class="flow" style="margin-top:12px">
+      <div class="step"><b>Já</b><small>Alinhar cor ao rosa da marca, og:image, WhatsApp e rastreamento no protótipo</small></div>
+      <div class="step"><b>Fase 1</b><small>Next.js + Sanity, home e agenda com os dados reais</small></div>
+      <div class="step"><b>Fase 2</b><small>Página de evento, aniversários e formulário com WhatsApp</small></div>
+      <div class="step"><b>Fase 3</b><small>Galeria, "A casa" com pontos, mídia real e polimento de motion</small></div>
+    </div></div>
+</section>
+
+<section id="confirmar">
+  <div class="sec-head"><span class="eyebrow">A confirmar com o cliente</span><h2 class="h-lg">O que ainda não sabemos</h2></div>
+  <div class="grid g2">
+    <div class="box"><ul class="dots"><li>Nome oficial no site: Privilège Xangri-lá ou Privilège Sul</li><li>Logo e símbolo em vetor, manual de marca</li><li>Plataforma de ingressos e link por evento</li><li>Setores e produtos: pista, camarote, VIP, aniversário. Preços e regras</li></ul></div>
+    <div class="box"><ul class="dots"><li>Idade, dress code e documentos aceitos (só sabemos "18 anos" e "beba com moderação")</li><li>Instagram oficial, telefone/WhatsApp, e-mail</li><li>Banco de fotos e aftermovies das temporadas anteriores</li><li>Números reais da casa. Só entram contadores com dado confirmado</li></ul></div>
+  </div>
+  <div class="box" style="margin-top:14px"><h3 class="h-md">O que ainda é placeholder no protótipo</h3><p class="small muted">Vídeo do hero (Mixkit, uso livre), foto do pôr do sol (Wikimedia, CC BY-SA, com crédito), textos de "A casa", links de ingresso (<code>#ingressos</code>), cadastro de e-mail (simulado). Nada disso é material da casa.</p></div>
+</section>
+
+<footer class="foot">Privilège · direção de arte v1 · fontes: sites abertos em 01/12/2026 (Ushuaïa, Bootshaus, Coachella, Tomorrowland, UNVRS, Hï Ibiza, privilegesul.com.br) e agenda do Instagram @privilegesul. Pinterest não pôde ser aberto.</footer>
+
+</div>
+</main>

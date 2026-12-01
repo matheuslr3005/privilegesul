@@ -4,7 +4,7 @@ Casa noturna de Xangri-lá (RS): **jovem, premium e cheia de energia**. Meta: um
 (referências de layout e estrutura), com muito motion e 3D — mas com a **cara da marca Privilège**.
 
 ## Marca
-- Cor da marca: **rosa/magenta `#e8088a`** (logo oficial: oval branco com "P" rosa) sobre azul-marinho profundo `#050816`.
+- Cor da marca: **rosa/magenta** (o site oficial atual usa `#e5017e`; alinhar o protótipo a esse valor)  (logo oficial: oval branco com "P" rosa) sobre azul-noite profundo `#05070f`. Direção de arte completa em `docs/direcao-de-arte.html`.
 - Logo oficial: oval branco com P rosa (perfil do Instagram); em 3D é o emblema com aro cromado, face gravada e P rosa.
 - Tipografia: Barlow Condensed 900 em caixa alta para títulos grandes; Manrope para texto; Unbounded só no wordmark.
 - Conteúdo real: agenda "Semana de Réveillon 2027" em `src/data/events.ts` (Livinho 26/12, Panda 27/12, Artbat 28/12,
