@@ -16,7 +16,7 @@ const LINKS = [
   ['Agenda', '/#agenda'],
   ['A casa', '/#casa'],
   ['Ingressos', '/#ingressos'],
-  ['Aniversários', '/aniversarios'],
+  ['Aniversários', '/#aniversarios'],
   ['Lista', '/#lista'],
   ['Localização', '/#local'],
 ]
@@ -83,13 +83,14 @@ export function Nav() {
 
         <div className="nav__right">
           {FEATURES.sound && (
-            <button className={`round sound ${sound ? 'is-on' : ''}`} onClick={onSound} aria-pressed={sound} aria-label={sound ? 'Desligar som' : 'Ligar som'} data-cursor="hover">
+            <button className={`pillbtn sound ${sound ? 'is-on' : ''}`} onClick={onSound} aria-pressed={sound} aria-label={sound ? 'Desligar o som da casa' : 'Ligar o som da casa'} data-cursor="hover">
               <i className="eq" aria-hidden>
                 <b />
                 <b />
                 <b />
                 <b />
               </i>
+              <span>Som</span>
             </button>
           )}
           <Magnetic className="btn btn--line nav__cta" href={`/agenda/${next.slug}`} onClick={(e: React.MouseEvent) => go(e, `/agenda/${next.slug}`)} strength={0.2}>

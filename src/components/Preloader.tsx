@@ -3,17 +3,15 @@
 import { useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
+import { Emblem } from './Logo'
 import { store } from '../lib/store'
 
 type Props = { onDone: () => void }
 
 /**
- * Cinematic opening, played inside the WebGL scene (this component only drives it + shows the UI):
- *  1. black; blue and pink energy streams spiral in from the edges
- *  2. the emblem assembles at the centre: bezel spins in, the pearl face appears, the P draws itself
- *  3. ignition (light burst)
- *  4. fly-through: the oval becomes a portal that opens on the party video, then the hero reveals
- * Click / key = skip. Returning visitors get a faster cut.
+ * Opening = the dance floor lights coming on.
+ *  black → the symbol draws itself → a controlled strobe (3 flashes, never faster than 3 Hz) → the room lights up → site.
+ * ~2.5 s the first time, ~1.4 s on return visits, no strobe with prefers-reduced-motion. "Pular" skips.
  */
 export function Preloader({ onDone }: Props) {
   const root = useRef<HTMLDivElement>(null)
@@ -30,26 +28,27 @@ export function Preloader({ onDone }: Props) {
       } catch {
         /* private mode */
       }
-
-      // geometry of the portal: the mask edge must follow the emblem face edge as it zooms
-      const mobile = window.innerWidth < 820
-      const S0 = mobile ? 0.62 : 1.15
-      const MB = (0.77 * S0) / 5.854 // face half-height in screen units at k = 1
-      const kEnd = 0.9 / MB // zoom where the oval covers the whole screen
-
       html.classList.add('is-cine')
-      Object.assign(store, { cine: true, revealed: false, asm: 0, eng: 0, k: 1, kMax: kEnd, mask: 0, flash: 0, faceFade: 1 })
-      gsap.set(q('.pre__word span'), { yPercent: 125 })
+      store.lights = 0
+      store.flash = 0
+
+      const oval = q('.lg-oval')[0] as unknown as SVGGeometryElement
+      const p = q('.lg-p')[0] as unknown as SVGElement
+      const len = oval.getTotalLength()
+      gsap.set(oval, { strokeDasharray: len, strokeDashoffset: len, fill: 'rgba(255,255,255,0)', strokeWidth: 1.1 })
+      gsap.set(p, { opacity: 0, clipPath: 'inset(100% 0 0 0)' })
       gsap.set(q('.pre__ui > *'), { opacity: 0 })
 
-      let doneOnce = false
+      let done = false
+      let tl: gsap.core.Timeline | null = null
       const handoff = () => {
-        if (doneOnce) return
-        doneOnce = true
+        if (done) return
+        done = true
         onDone()
       }
       const finish = () => {
-        Object.assign(store, { cine: false, revealed: true, k: 1, mask: 99, flash: 0, faceFade: 1, eng: 0, asm: 1 })
+        store.lights = 1
+        store.flash = 0
         html.classList.remove('is-cine')
         if (root.current) root.current.style.display = 'none'
         try {
@@ -62,65 +61,31 @@ export function Preloader({ onDone }: Props) {
 
       const n = { v: 0 }
       const build = () => {
-        const tl = gsap.timeline({ onComplete: finish, paused: true })
-        tl.to(q('.pre__cover'), { opacity: 0, duration: 0.5, ease: 'power1.out' }, 0)
-          .to(q('.pre__ui > *'), { opacity: 1, duration: 0.8, stagger: 0.1 }, 0.3)
-          .to(store, { eng: 1, duration: 1.5, ease: 'power2.out' }, 0.1)
-          .to(store, { asm: 1, duration: 2.1, ease: 'power3.out' }, 0.9)
-          .to(
-            n,
-            {
-              v: 100,
-              duration: 3.2,
-              ease: 'power1.inOut',
-              onUpdate: () => {
-                if (counter.current) counter.current.textContent = String(Math.round(n.v)).padStart(3, '0')
-              },
-            },
-            0.1,
-          )
-          .to(q('.pre__word span'), { yPercent: 0, stagger: 0.05, duration: 1.1, ease: 'expo.out' }, 1.7)
-          // ignition
-          .to(store, { flash: 1, duration: 0.12, ease: 'power2.out' }, 2.95)
-          .to(store, { flash: 0, duration: 0.7, ease: 'power2.in' }, 3.07)
-          // fly-through
-          .to(q('.pre__ui > *'), { opacity: 0, duration: 0.45, stagger: 0.03 }, 3.2)
-          .add(() => {
-            store.revealed = true
-          }, 3.3)
-          .to(store, { faceFade: 0, duration: 0.35, ease: 'power2.out' }, 3.3)
-          .to(store, { eng: 0, duration: 0.8, ease: 'power1.in' }, 3.3)
-          .to(
-            store,
-            {
-              k: kEnd * 1.7,
-              duration: 1.75,
-              ease: 'power3.in',
-              onUpdate: () => {
-                store.mask = MB * store.k
-              },
-            },
-            3.3,
-          )
-          .to(store, { flash: 0.85, duration: 0.2, ease: 'power2.out' }, 4.6)
-          .to(store, { flash: 0, duration: 0.7, ease: 'power2.in' }, 4.8)
-          .add(handoff, 4.55)
-        if (process.env.NODE_ENV !== 'production') (window as unknown as { __cine: gsap.core.Timeline }).__cine = tl
-        tl.timeScale(seen ? 1.8 : 1)
-        // dev only: open with #cine to scrub the opening manually (window.__cine.time(t))
-        if (!(process.env.NODE_ENV !== 'production' && location.hash === '#cine')) tl.play()
-        return tl
+        const t = gsap.timeline({ onComplete: finish, paused: true })
+        t.to(q('.pre__ui > *'), { opacity: 1, duration: 0.5, stagger: 0.08 }, 0)
+          .to(oval, { strokeDashoffset: 0, duration: 1.0, ease: 'power2.inOut' }, 0.1)
+          .to(oval, { fill: 'rgba(255,255,255,1)', strokeWidth: 0, duration: 0.45, ease: 'power2.out' }, 0.85)
+          .to(p, { opacity: 1, clipPath: 'inset(0% 0 0 0)', duration: 0.6, ease: 'power3.out' }, 1.0)
+          .to(n, { v: 100, duration: 1.5, ease: 'power1.inOut', onUpdate: () => { if (counter.current) counter.current.textContent = String(Math.round(n.v)).padStart(3, '0') } }, 0.1)
+        if (!reduced) {
+          // controlled strobe: three short flashes, 330 ms apart (< 3 Hz)
+          ;[1.6, 1.93, 2.26].forEach((at) => {
+            t.to(store, { flash: 1, duration: 0.04, ease: 'none' }, at).to(store, { flash: 0, duration: 0.14, ease: 'power2.in' }, at + 0.06)
+          })
+        }
+        t.to(store, { lights: 1, duration: reduced ? 0.8 : 0.5, ease: 'power2.out' }, reduced ? 1.5 : 2.2)
+          .to(q('.pre__ui > *'), { opacity: 0, duration: 0.4 }, reduced ? 1.6 : 2.25)
+          .to(q('.pre__cover'), { opacity: 0, duration: 0.7, ease: 'power2.inOut' }, reduced ? 1.6 : 2.2)
+          .add(handoff, reduced ? 1.9 : 2.5)
+        t.timeScale(seen ? 1.8 : 1)
+        if (process.env.NODE_ENV !== 'production') (window as unknown as { __cine: gsap.core.Timeline }).__cine = t
+        if (!(process.env.NODE_ENV !== 'production' && location.hash === '#cine')) t.play()
+        return t
       }
 
-      let tl: gsap.core.Timeline | null = null
       let waited = 0
       const waitGL = () => {
-        // wait for the WebGL scene (shaders, textures) so the show starts smoothly
-        if (store.glReady || waited > 7000) {
-          if (reduced) {
-            gsap.to(q('.pre__cover'), { opacity: 0, duration: 0.6, onComplete: finish })
-            return
-          }
+        if (store.glReady || waited > 6000) {
           tl = build()
           return
         }
@@ -130,11 +95,10 @@ export function Preloader({ onDone }: Props) {
       waitGL()
 
       const skip = () => {
-        if (doneOnce && !tl) return
         tl?.progress(1, false)
         finish()
       }
-      const key = (e: KeyboardEvent) => (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') && skip()
+      const key = (e: KeyboardEvent) => (e.key === 'Escape' || e.key === 'Enter') && skip()
       window.addEventListener('keydown', key)
       root.current?.querySelector('.pre__skip')?.addEventListener('click', skip)
       return () => window.removeEventListener('keydown', key)
@@ -146,11 +110,7 @@ export function Preloader({ onDone }: Props) {
     <div className="pre" ref={root} role="status" aria-label="Carregando">
       <div className="pre__cover" />
       <div className="pre__ui">
-        <div className="pre__word" aria-label="Privilège">
-          {'PRIVILÈGE'.split('').map((c, i) => (
-            <span key={i}>{c}</span>
-          ))}
-        </div>
+        <Emblem className="pre__logo" />
         <div className="pre__count">
           <span ref={counter}>000</span>
           <small>Xangri-lá · RS</small>

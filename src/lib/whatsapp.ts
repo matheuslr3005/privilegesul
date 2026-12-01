@@ -1,4 +1,4 @@
-import type { EventItem } from '../data/events'
+import type { EventItem } from '../content/agenda'
 
 /**
  * WhatsApp deep links with a pre-filled message.

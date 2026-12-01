@@ -1,0 +1,4 @@
+Fotos dos artistas (opcional). Nome do arquivo = slug do evento, por exemplo: artbat.jpg
+Enquanto a pasta estiver vazia, o site usa uma arte gerada em código (duotone azul/rosa com as iniciais).
+Para ativar uma foto: coloque o arquivo aqui e preencha o campo `photo` do evento em src/content/agenda.ts.
+Use apenas imagens oficiais ou com autorização (press kit).

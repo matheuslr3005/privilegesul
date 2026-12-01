@@ -7,7 +7,7 @@ import '@fontsource/barlow-condensed/900.css'
 import './globals.css'
 import { Shell } from '../components/Shell'
 import { Analytics } from '../components/Analytics'
-import { SITE } from '../data/events'
+import { SITE } from '../content/agenda'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

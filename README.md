@@ -1,12 +1,19 @@
 # Privilège Sul — site
 
-Next.js (App Router) + React Three Fiber + GSAP + Lenis. Diretrizes de marca, o que evitar e a direção de arte: `CLAUDE.md` e `docs/direcao-de-arte.html`.
+Next.js (App Router) + React Three Fiber + GSAP + Lenis. Diretrizes de marca: `CLAUDE.md`. Direção de arte: `docs/direcao-de-arte.html`. **O que é provisório e o que pedir ao cliente: `PLACEHOLDERS.md`.**
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
 npm run build && npm start
 ```
+
+## v5 em resumo
+- **Hero**: pista de show desenhada por shader (feixes, laser, haze, multidão, pulso em 124 BPM e strobe controlado). Sem foto, sem logo 3D cromado, sem partículas.
+- **Marquee** de artistas ligada à velocidade e à direção do scroll, com miniatura no hover.
+- **Agenda**: cards com rodapé no hover, cor ambiente da página acompanha o card ativo, arrastar com inércia.
+- **A Casa**: tour 3D em 6 paradas (entrada, pista e palco, VIP e sidestage, camarotes, praça e área externa, vista aérea) com pins clicáveis que levam à seção de ingressos. Fallback em imagens para reduced motion, aparelho fraco ou sem WebGL (`?casa=static`).
+- **Ingressos** por noite e por setor, **aniversários** em 2 passos, **lista** validada, **mapa** (MapLibre) com rotas e links para Google Maps/Waze/Uber, **Rede Privilège** em mapa SVG e rodapé com a palavra se montando.
 
 ## Rotas
 | Rota | O que é |
@@ -22,15 +29,14 @@ npm run build && npm start
 - `NEXT_PUBLIC_SITE_URL`: domínio final (padrão `https://privilegesul.com.br`), usado em `og:image`, sitemap e JSON-LD.
 
 ## Conteúdo
-- Agenda: `src/data/events.ts` (lida por `src/lib/content.ts`). Preencher `ticketUrl` de cada noite: enquanto for `'#'`, o botão de ingresso abre o WhatsApp com a mensagem do evento.
+- Agenda: `src/content/agenda.ts` (lida por `src/lib/content.ts`). Preencher `ticketUrl` de cada noite: enquanto for `'#'`, o botão de ingresso abre o WhatsApp com a mensagem do evento.
 - Para ligar ao **Sanity**: criar projeto, modelar `evento` (ver `docs/direcao-de-arte.html`, seção "Modelo de conteúdo") e trocar o corpo das 3 funções de `src/lib/content.ts` por consultas GROQ. As páginas não mudam. Exige conta Sanity do cliente, por isso ainda não está ligado.
 
-## Versões contidas (ligar/desligar em `src/lib/features.ts`)
-`marquee` (só anda com o scroll), `light` (um traço rosa fino sobre a agenda), `sound` (loop opcional, desligado por padrão).
+## Flags (`src/lib/features.ts`)
+`marquee`, `light`, `sound` (loop opcional, desligado por padrão), `heroVideo` (desligado; o hero é gerado em código).
 
-## Mídia (placeholders com licença livre; trocar pela oficial)
-- `public/media/hero.mp4|webm`: drone sobre multidão, [Mixkit](https://mixkit.co/free-stock-video/) (uso comercial, sem atribuição).
-- `public/media/xangri-la.jpg`: pôr do sol na praia de Xangri-lá, foto de Misael Betlinski, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Praia_de_xangri_la_-_17.jpg), CC BY-SA 4.0 (crédito exibido no site). Não é foto da casa.
+## Acessibilidade e movimento
+`prefers-reduced-motion`: sem strobe, sem laser animado, tour 3D vira galeria de imagens. O strobe nunca passa de 3 flashes por segundo. O som só toca depois de um clique.
 
-## Pendências do cliente
-Links de ingresso, WhatsApp, fotos/vídeos oficiais, logo vetorial, setores e regras da casa (idade, dress code), textos de "A casa" (provisórios).
+## Mídia
+Nenhuma foto de banco de imagem aparece no site. `public/media/hero.*` é um vídeo livre de drone, hoje desligado. Veja `PLACEHOLDERS.md`.

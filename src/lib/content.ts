@@ -1,7 +1,7 @@
-import { EVENTS, type EventItem } from '../data/events'
+import { EVENTS, type EventItem } from '../content/agenda'
 
 /**
- * Content access layer. Today it reads `data/events.ts`.
+ * Content access layer. Today it reads `content/agenda.ts`.
  * To move to a CMS (Sanity), replace the bodies below with GROQ fetches; pages do not change.
  */
 export const getEvents = async (): Promise<EventItem[]> => EVENTS

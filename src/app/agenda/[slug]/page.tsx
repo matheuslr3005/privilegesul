@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { EventPage } from '../../../components/EventPage'
 import { getEvent, getEvents, getSlugs } from '../../../lib/content'
-import { SITE, SEASON, VENUE } from '../../../data/events'
+import { SITE, SEASON, VENUE } from '../../../content/agenda'
 
 export const dynamicParams = false
 

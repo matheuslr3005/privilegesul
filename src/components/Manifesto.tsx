@@ -17,7 +17,7 @@ export function Manifesto() {
       const split = SplitText.create(text, { type: 'words', wordsClass: 'w' })
       gsap.fromTo(
         split.words,
-        { opacity: 0.14 },
+        { opacity: 0.35 },
         {
           opacity: 1,
           stagger: 0.1,
@@ -38,7 +38,7 @@ export function Manifesto() {
   )
 
   return (
-    <section className="manifesto" data-scene ref={root}>
+    <section id="manifesto" className="manifesto" data-scene ref={root}>
       <p className="eyebrow fade">Onde as energias se encontram</p>
       <p className="manifesto__text">
         Na Estrada do Mar, em Xangri-lá, pessoas, música e estilo se <b>encontram</b>. Uma noite de cada vez, a <b>magia</b> acontece.

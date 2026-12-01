@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { EventCardLink } from '../../components/Events'
 import { getEvents } from '../../lib/content'
-import { SEASON } from '../../data/events'
+import { SEASON } from '../../content/agenda'
 
 export const metadata: Metadata = {
   title: `Agenda ${SEASON}`,

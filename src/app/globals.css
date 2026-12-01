@@ -1678,3 +1678,1018 @@ footer {
     animation: none;
   }
 }
+
+/* =====================================================================
+   v5: stage lights, casa 3D, map, rede
+   ===================================================================== */
+
+/* hero */
+.grad-text {
+  background: linear-gradient(100deg, #ff5cc0 0%, #ff2fa8 30%, #ff9a4a 55%, #ff2fa8 80%, #ff5cc0 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: gradmove 7s linear infinite;
+  text-shadow: none;
+}
+@keyframes gradmove {
+  to { background-position: -250% 0; }
+}
+.hero__lead {
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 18px rgba(5, 3, 15, 0.85);
+  font-size: clamp(16px, 1.5vw, 20px);
+}
+.hero__title {
+  text-shadow: none;
+}
+.hero__scroll {
+  position: relative;
+}
+.hero__next-c,
+.hero__next .eyebrow {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* nav sound pill */
+.pillbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(5, 3, 15, 0.4);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background 0.4s, border-color 0.4s;
+}
+.pillbtn:hover,
+.pillbtn.is-on {
+  background: var(--pink);
+  border-color: var(--pink);
+}
+.pillbtn.sound {
+  display: inline-flex;
+}
+
+/* opening: the room's lights come on */
+.pre__logo {
+  left: 50%;
+  top: 50%;
+  width: clamp(150px, 18vw, 230px);
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 30px rgba(229, 1, 126, 0.55));
+}
+.pre__cover {
+  background: #05030f;
+}
+
+/* marquee v2 */
+.marquee {
+  position: relative;
+  z-index: 4;
+}
+.marquee__item {
+  transition: color 0.3s;
+}
+.marquee__item.is-hot {
+  color: var(--pink-t);
+}
+.marquee__thumb {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 190px;
+  height: 250px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 70;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+  transition: opacity 0.3s;
+}
+.marquee__thumb.is-on {
+  opacity: 1;
+}
+@media (hover: none) {
+  .marquee__thumb { display: none; }
+}
+
+/* artist visual (duotone photo or generative fallback) */
+.artist {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(155deg, var(--c1), var(--c2));
+  transition: transform 1s var(--ease);
+}
+.artist__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: luminosity;
+  filter: grayscale(1) contrast(1.15);
+  opacity: 0.92;
+}
+.artist__gen {
+  position: absolute;
+  left: -4%;
+  bottom: 6%;
+  font-family: var(--cond);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(7rem, 19vw, 16rem);
+  line-height: 0.76;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.13);
+  letter-spacing: -0.02em;
+  transform: rotate(-90deg) translate(-8%, 8%);
+  transform-origin: left bottom;
+}
+.marquee__thumb .artist__gen {
+  font-size: 7rem;
+}
+
+/* agenda card v2 */
+.ev {
+  transition: transform 0.6s var(--ease);
+}
+.ev:hover,
+.ev:focus-within {
+  transform: translateY(-8px);
+}
+.ev:hover .artist,
+.ev:focus-within .artist {
+  transform: scale(1.06);
+}
+.ev__main {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: inherit;
+  border-radius: 20px;
+  outline-offset: 4px;
+}
+.ev .ev__in {
+  transform: none;
+  background: none;
+}
+.ev__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 58%), linear-gradient(to bottom, rgba(0, 0, 0, 0.25), transparent 30%);
+  pointer-events: none;
+}
+.ev__top,
+.ev__day,
+.ev__bot {
+  position: relative;
+}
+.ev__pres {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+.ev__bot {
+  transition: transform 0.6s var(--ease);
+}
+.ev:hover .ev__bot,
+.ev:focus-within .ev__bot {
+  transform: translateY(-62px);
+}
+.ev__foot {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 16px;
+  border-radius: 999px;
+  background: rgba(5, 3, 15, 0.82);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease), transform 0.6s var(--ease);
+}
+.ev:hover .ev__foot,
+.ev:focus-within .ev__foot {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.ev__lote {
+  display: grid;
+  gap: 1px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+.ev__lote em {
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pink-t);
+}
+.ev__buy {
+  flex: none;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: var(--pink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 0.3s, color 0.3s;
+}
+.ev__buy:hover {
+  background: #fff;
+  color: var(--pink);
+}
+@media (hover: none) {
+  /* no hover on touch: the foot is always visible */
+  .ev__foot { opacity: 1; transform: none; pointer-events: auto; }
+  .ev__bot { transform: translateY(-62px); }
+}
+.agenda__scroll {
+  cursor: grab;
+  padding-top: 18px;
+}
+.ev--all .ev__in {
+  background: #0b1030;
+}
+
+/* manifesto: tighter */
+.manifesto {
+  min-height: 78svh;
+  padding: 16vh var(--pad) 10vh;
+}
+
+/* flip countdown */
+.flipd {
+  display: inline-block;
+  overflow: hidden;
+  height: 0.9em;
+  line-height: 0.9;
+  vertical-align: top;
+  perspective: 400px;
+}
+.flipd__n {
+  display: block;
+  animation: flipIn 0.5s var(--ease);
+  transform-origin: 50% 100%;
+}
+@keyframes flipIn {
+  from { transform: translateY(-70%) rotateX(-80deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.countdown--big .countdown__num {
+  display: inline-flex;
+}
+
+/* tickets: selector + sectors */
+.tix {
+  min-height: 100svh;
+  padding: 14vh var(--pad) 12vh;
+}
+.tix__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tix__chip {
+  display: grid;
+  justify-items: center;
+  min-width: 68px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  line-height: 1;
+  transition: background 0.4s, border-color 0.4s, transform 0.4s var(--ease);
+}
+.tix__chip b {
+  font-family: var(--cond);
+  font-weight: 900;
+  font-size: 2rem;
+}
+.tix__chip span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.tix__chip:hover {
+  border-color: var(--c1);
+  transform: translateY(-3px);
+}
+.tix__chip.is-on {
+  background: var(--c1);
+  border-color: var(--c1);
+}
+.tix__chip.is-on span {
+  color: rgba(255, 255, 255, 0.9);
+}
+.tix__cta {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.sectors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.sector {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(5, 3, 15, 0.45);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.4s, background 0.4s;
+}
+.sector.is-on {
+  border-color: var(--pink);
+  background: rgba(229, 1, 126, 0.14);
+}
+.sector__main {
+  text-align: left;
+  display: grid;
+  gap: 6px;
+}
+.sector h3 {
+  font-family: var(--cond);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 2rem;
+  line-height: 1;
+}
+.sector p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.sector__act {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.tix__sectors {
+  margin-top: 36px;
+  display: grid;
+  gap: 8px;
+}
+
+/* aniversários inline */
+.aniv {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(30px, 6vw, 110px);
+  min-height: 90svh;
+  padding: 14vh var(--pad);
+}
+.aniv__copy {
+  display: grid;
+  gap: 22px;
+}
+.bform__steps {
+  display: flex;
+  gap: 18px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.bform__steps .is-on { color: #fff; }
+.bform__steps .is-done { color: var(--pink-t); }
+.bform__row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* lista */
+.lista__done {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.lista__check {
+  width: 92px;
+  height: 92px;
+  filter: drop-shadow(0 0 20px rgba(229, 1, 126, 0.6));
+}
+.lista__okt {
+  font-family: var(--cond);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  line-height: 0.92;
+}
+.m--solo {
+  font-size: 12.5px;
+  color: #ff8a8e;
+  margin-top: -14px;
+}
+.check.err span {
+  color: #ff8a8e;
+}
+
+/* footer assembly */
+.foot__word span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* casa: guided 3D tour */
+.casa {
+  height: 640svh;
+}
+.casa__stick {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #05030f;
+}
+.casa__stage,
+.casa__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.casa__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(5, 3, 15, 0.88), rgba(5, 3, 15, 0) 55%), linear-gradient(to top, rgba(5, 3, 15, 0.72), transparent 32%), linear-gradient(to bottom, rgba(5, 3, 15, 0.6), transparent 22%);
+}
+.casa__static img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease);
+}
+.casa__static img.is-on {
+  opacity: 1;
+}
+.casa__ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding: 110px var(--pad) 40px;
+}
+.casa__head {
+  position: absolute;
+  left: var(--pad);
+  top: 100px;
+}
+.casa__panels {
+  position: absolute;
+  left: var(--pad);
+  top: 50%;
+  transform: translateY(-46%);
+  width: min(560px, 86vw);
+  height: 380px;
+}
+.casa__panel {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s var(--ease), transform 0.9s var(--ease);
+}
+.casa__panel.is-on {
+  opacity: 1;
+  transform: none;
+}
+.casa__panel.is-past {
+  transform: translateY(-26px);
+}
+.casa__n {
+  font-family: var(--cond);
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  color: var(--pink-t);
+}
+.casa__t {
+  font-size: clamp(3.6rem, 8vw, 8rem);
+}
+.casa__p {
+  display: grid;
+  max-width: 44ch;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 1px 16px rgba(5, 3, 15, 0.9);
+}
+.casa__dots {
+  position: absolute;
+  left: 0;
+  bottom: -26px;
+  display: flex;
+  gap: 8px;
+}
+.casa__dots i {
+  width: 26px;
+  height: 3px;
+  background: var(--line);
+  transition: width 0.6s var(--ease), background 0.4s;
+}
+.casa__dots i.is-on {
+  width: 56px;
+  background: var(--pink);
+}
+.casa__note {
+  position: absolute;
+  right: var(--pad);
+  bottom: 26px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+.casa__chips {
+  position: absolute;
+  left: var(--pad);
+  bottom: 70px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  pointer-events: auto;
+}
+.casa__card {
+  position: absolute;
+  right: var(--pad);
+  bottom: 70px;
+  width: min(380px, calc(100% - 2 * var(--pad)));
+  display: grid;
+  gap: 10px;
+  padding: 22px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(5, 3, 15, 0.86);
+  backdrop-filter: blur(14px);
+  pointer-events: auto;
+  animation: cardIn 0.5s var(--ease);
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(16px); }
+}
+.casa__card h3 {
+  font-family: var(--cond);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 2.4rem;
+  line-height: 0.95;
+}
+.casa__card p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 15px;
+}
+.casa__card .btn {
+  justify-self: start;
+  padding: 14px 20px;
+}
+.casa__x {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  font-size: 28px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.7);
+}
+.pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 999px;
+  background: rgba(5, 3, 15, 0.7);
+  border: 1px solid rgba(229, 1, 126, 0.7);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+.pin i {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 14px var(--pink);
+}
+.pin i::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--pink);
+  animation: ping 1.8s ease-out infinite;
+}
+@keyframes ping {
+  from { transform: scale(0.6); opacity: 0.9; }
+  to { transform: scale(1.7); opacity: 0; }
+}
+.pin.is-on {
+  background: var(--pink);
+}
+.pin:focus-visible {
+  outline: 2px solid #ffb547;
+  outline-offset: 3px;
+}
+
+/* localização + mapa */
+.local {
+  min-height: 100svh;
+  padding: 14vh var(--pad) 10vh;
+  display: grid;
+  gap: 40px;
+}
+.local__head {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.local__head .display {
+  font-size: clamp(3.6rem, 9vw, 9rem);
+}
+.local__p {
+  max-width: 54ch;
+  color: rgba(255, 255, 255, 0.78);
+}
+.local__p small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+}
+.local__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.map {
+  position: relative;
+}
+.map__canvas,
+.map--loading {
+  height: clamp(380px, 62vh, 680px);
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #05070f;
+}
+.map__routes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.chip--btn {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: none;
+  transition: background 0.3s, border-color 0.3s;
+}
+.chip--btn:hover,
+.chip--btn.is-on {
+  background: var(--pink);
+  border-color: var(--pink);
+}
+.map__eta {
+  width: 100%;
+  font-size: 15px;
+}
+.map__eta b {
+  font-family: var(--cond);
+  font-weight: 900;
+  font-size: 1.8rem;
+  color: var(--pink-t);
+}
+.map__eta small {
+  color: var(--muted);
+}
+.map__fail {
+  position: absolute;
+  inset: auto 12px 12px 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(5, 3, 15, 0.85);
+  font-size: 13px;
+}
+.mappin {
+  position: relative;
+  width: 22px;
+  height: 22px;
+}
+.mappin i {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 18px var(--pink), 0 0 0 3px #fff;
+}
+.mappin b {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid var(--pink);
+  animation: ping 1.8s ease-out infinite;
+}
+.maplibregl-ctrl-group {
+  background: rgba(5, 3, 15, 0.8) !important;
+  border: 1px solid var(--line);
+}
+.maplibregl-ctrl button .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+.maplibregl-ctrl-attrib {
+  background: rgba(5, 3, 15, 0.7) !important;
+  color: #aab !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: #ccd !important;
+}
+
+/* rede */
+.rede {
+  min-height: 100svh;
+  padding: 12vh var(--pad);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 5vw, 90px);
+  align-items: center;
+}
+.rede__copy {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+.rede__copy .display {
+  font-size: clamp(3.4rem, 7.4vw, 7.6rem);
+}
+.rede__p {
+  font-family: var(--cond);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  color: var(--pink-t);
+  line-height: 1;
+}
+.rede__count {
+  display: flex;
+  gap: 34px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rede__count b {
+  font-family: var(--cond);
+  font-weight: 900;
+  font-size: clamp(3.4rem, 6vw, 5.4rem);
+  line-height: 0.85;
+  color: #fff;
+  letter-spacing: 0;
+}
+.rede__count i {
+  font-style: normal;
+  font-family: var(--cond);
+  font-weight: 900;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  color: var(--pink-t);
+}
+.rede__count span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.rede__info {
+  min-height: 92px;
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+.rede__info h3 {
+  font-family: var(--cond);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+.rede__map {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  justify-self: center;
+}
+.rede__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.rede__path {
+  fill: rgba(255, 255, 255, 0.05);
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.rede__link {
+  stroke: var(--pink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px var(--pink));
+}
+.rede__pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: #fff;
+}
+.rede__pin i {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(229, 1, 126, 0.55);
+}
+.rede__pin.is-here i {
+  width: 20px;
+  height: 20px;
+  background: var(--pink);
+  box-shadow: 0 0 22px var(--pink), 0 0 0 3px #fff;
+}
+.rede__pin i::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid var(--pink);
+  animation: ping 2s ease-out infinite;
+}
+.rede__pin span {
+  position: absolute;
+  top: 100%;
+  margin-top: 6px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 10px #05030f;
+}
+.rede__pin span small {
+  color: var(--pink-t);
+  font-size: 10px;
+  margin-left: 4px;
+}
+.rede__pin.is-on span {
+  color: var(--pink-t);
+}
+/* labels placed away from each other: the three Sudeste units are close on the map */
+.rede__pin--vitoria span {
+  top: 50%;
+  left: 100%;
+  margin: -7px 0 0 14px;
+}
+.rede__pin--juizdefora span {
+  top: 50%;
+  right: 100%;
+  margin: -7px 14px 0 0;
+}
+.rede__pin--buzios span {
+  top: 50%;
+  left: 100%;
+  margin: -2px 0 0 14px;
+}
+
+@media (max-width: 900px) {
+  .aniv,
+  .rede {
+    grid-template-columns: 1fr;
+  }
+  .casa {
+    height: 560svh;
+  }
+  .casa__panels {
+    top: 22%;
+    transform: none;
+    height: 300px;
+  }
+  .casa__head {
+    top: 84px;
+  }
+  .casa__card {
+    left: var(--pad);
+    right: var(--pad);
+    width: auto;
+    bottom: 56px;
+  }
+  .casa__t {
+    font-size: clamp(3.2rem, 15vw, 5rem);
+  }
+  .casa__shade {
+    background: linear-gradient(to bottom, rgba(5, 3, 15, 0.82), rgba(5, 3, 15, 0.1) 60%), linear-gradient(to top, rgba(5, 3, 15, 0.7), transparent 28%);
+  }
+  .nav__right .pillbtn {
+    height: 44px;
+    padding: 0 12px;
+  }
+  .tix__chip {
+    min-width: 58px;
+    padding: 8px 10px;
+  }
+  .rede__map {
+    max-width: 420px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grad-text,
+  .pin i::after,
+  .mappin b,
+  .rede__pin i::after {
+    animation: none;
+  }
+}
+
+/* Casa hotspot pins: positioned by CasaScene's PinProjector */
+.casa__pins {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+.casa__pins .pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  visibility: hidden;
+}
+
+@media (max-width: 900px) {
+  .rede__pin--vitoria span {
+    left: auto;
+    right: 100%;
+    margin: -24px 12px 0 0;
+  }
+  .rede__pin--juizdefora span {
+    margin: -4px 12px 0 0;
+  }
+  .rede__pin--buzios span {
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 8px 0 0;
+  }
+}

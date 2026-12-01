@@ -17,6 +17,7 @@ export const useSmoothScroll = (enabled: boolean) => {
     measure()
 
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
       store.mx = (e.clientX / window.innerWidth) * 2 - 1
       store.my = (e.clientY / window.innerHeight) * 2 - 1
     }

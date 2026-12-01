@@ -14,8 +14,10 @@ const TICKS = [
   ['#aniversarios', 'Aniversários'],
   ['#lista', 'Lista'],
   ['#local', 'Local'],
+  ['#rede', 'Rede'],
 ]
-const MAP = [0, 0, 1, 2, 3, 4, 5, 6]
+// data-scene order: hero, manifesto, agenda, casa, ingressos, aniversários, lista, local, rede, rodapé
+const MAP = [0, 0, 1, 2, 3, 4, 5, 6, 7, 7]
 
 /** Thin vertical progress ticks on the left edge (desktop only). */
 export function SideNav() {

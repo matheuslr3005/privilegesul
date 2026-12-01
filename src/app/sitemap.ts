@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getSlugs } from '../lib/content'
-import { SITE } from '../data/events'
+import { SITE } from '../content/agenda'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const slugs = await getSlugs()

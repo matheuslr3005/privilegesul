@@ -24,7 +24,18 @@ export const useCountdown = (iso: string) => {
   }
 }
 
-export function Countdown({ iso, big = false }: { iso: string; big?: boolean }) {
+/** A digit that flips vertically when its value changes (keyed remount + CSS keyframes). */
+function Digit({ v }: { v: string }) {
+  return (
+    <span className="flipd" aria-hidden>
+      <span key={v} className="flipd__n">
+        {v}
+      </span>
+    </span>
+  )
+}
+
+export function Countdown({ iso, big = false, flip = false }: { iso: string; big?: boolean; flip?: boolean }) {
   const c = useCountdown(iso)
   const cells: [string, string][] = [
     [c.d, 'dias'],
@@ -33,10 +44,19 @@ export function Countdown({ iso, big = false }: { iso: string; big?: boolean }) 
     [c.s, 'seg'],
   ]
   return (
-    <div className={`countdown ${big ? 'countdown--big' : ''}`} role="timer" aria-label="Contagem regressiva para o próximo evento">
+    <div className={`countdown ${big ? 'countdown--big' : ''}`} role="timer" aria-label={`Faltam ${c.d} dias, ${c.h} horas e ${c.m} minutos`}>
       {cells.map(([v, l]) => (
         <div className="countdown__cell" key={l}>
-          <span className="countdown__num">{v}</span>
+          <span className="countdown__num">
+            {flip ? (
+              <>
+                <Digit v={v[0]} />
+                <Digit v={v[1]} />
+              </>
+            ) : (
+              v
+            )}
+          </span>
           <span className="countdown__lbl">{l}</span>
         </div>
       ))}

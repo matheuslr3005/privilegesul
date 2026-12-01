@@ -8,7 +8,7 @@ import { useGSAP } from '@gsap/react'
 import { useCountdown } from './Countdown'
 import { Magnetic } from './Magnetic'
 import { useStarted } from './Shell'
-import { SEASON, SITE } from '../data/events'
+import { SEASON, SITE } from '../content/agenda'
 import { useNextEvent } from '../lib/hooks'
 import { store } from '../lib/store'
 import { lenis } from '../lib/useSmoothScroll'
@@ -38,9 +38,8 @@ export function Hero() {
       if (!started) return
       const q = gsap.utils.selector(root)
       const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
-      tl.to(store, { intro: 1, duration: 3, ease: 'power3.out' }, 0)
-        .to(q('.hero__tag'), { opacity: 1, y: 0, duration: 1.4 }, 0.1)
-        .to(split.current?.lines ?? [], { yPercent: 0, duration: 1.8, stagger: 0.16 }, 0.25)
+      tl.to(q('.hero__tag'), { opacity: 1, y: 0, duration: 1.4 }, 0.1)
+        .to(split.current?.lines ?? [], { yPercent: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' }, 0.25)
         .to(q('.fade:not(.hero__tag)'), { opacity: 1, y: 0, stagger: 0.12, duration: 1.4 }, 1)
       return () => {
         tl.kill()
@@ -59,7 +58,7 @@ export function Hero() {
         <h1 className="hero__title">
           <span className="ln">O melhor</span>
           <span className="ln">
-            <span className="pink">verão</span> das
+            <span className="grad-text">verão</span> das
           </span>
           <span className="ln">nossas vidas.</span>
         </h1>
@@ -92,8 +91,7 @@ export function Hero() {
           </span>
           <span className="hero__next-c">{!c.ready ? ' ' : c.over ? 'Em cartaz' : `${c.d} dias ${c.h}h ${c.m}min`}</span>
         </Link>
-        <span className="hero__scroll">
-          <span className="eyebrow">Role</span>
+        <span className="hero__scroll" role="img" aria-label="Role para baixo">
           <b aria-hidden>
             <i />
           </b>
